@@ -1355,7 +1355,7 @@ export default class Form<P, S> extends TranslatedComponent<FormProps, FormState
                 <div className="modal-header-title">{formTitle}</div>
                 <div className="modal-header-right">{headerRight}</div>
               </div>
-              <div className='modal-header-buttons'>{headerButtons}</div>
+              {headerButtons ? <div className='modal-header-buttons'>{headerButtons}</div> : null}
             </> : null}
             {saveErrorMessage}
             {formTopMenu ? <div className="modal-top-menu">{formTopMenu}</div> : null}
