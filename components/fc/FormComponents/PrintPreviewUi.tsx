@@ -84,11 +84,13 @@ const PrintPreviewUi = React.memo((props: PrintPreviewUiProps) => {
   >
     <div className='flex gap-2 h-full'>
       <div className='flex-1 w-72 flex flex-col gap-2'>
-        <div className='grow'>
-          <Input field='id_template' customInputProps={{
-            uiStyle: 'buttons-vertical',
-            onChange: (input: any, value: any) => updatePreview(value),
-          }}/>
+        <div className='grow p-2 flex flex-col gap-2'>
+          <div className='grow'>
+            <Input field='id_template' customInputProps={{
+              uiStyle: 'buttons-vertical',
+              onChange: (input: any, value: any) => updatePreview(value),
+            }}/>
+          </div>
           <div className='flex flex-col gap-2'>
             <button
               className='btn btn-add-outline btn-large'
@@ -136,14 +138,14 @@ const PrintPreviewUi = React.memo((props: PrintPreviewUiProps) => {
               content={htmlPreview}
             />
           </div>
-          <div className='card-footer'>
+          {/* <div className='card-footer'>
             <a
               href='#'
               onClick={() => {
                 showPreviewVars();
               }}
             >{T.translate('Show variables available in template')}</a>
-          </div>
+          </div> */}
         </div>
       </div>
     </div>
