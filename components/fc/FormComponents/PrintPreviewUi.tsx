@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Modal from "../Modal";
 import Translator from "@hubleto/react-ui/core/Translator";
 import Input from "./Input";
@@ -6,6 +6,7 @@ import HtmlFrame from "../../cc/HtmlFrame";
 import { FormMetaContext } from "../Form";
 import request from "@hubleto/react-ui/core/Request";
 import { type ModalMeta } from "../ModalInterfaces";
+import { useRecordField } from "../FormRecordStore";
 
 export interface PrintPreviewUiProps {}
 
@@ -13,6 +14,7 @@ const T = new Translator('Hubleto/ReactUi', 'Components/Form/PrintPreview');
 
 const PrintPreviewUi = React.memo((props: PrintPreviewUiProps) => {
   const form = React.useContext(FormMetaContext);
+  const idTemplate: number = useRecordField('id_template', 0);
 
   const [htmlPreview, setHtmlPreview] = useState('');
 
@@ -67,6 +69,8 @@ const PrintPreviewUi = React.memo((props: PrintPreviewUiProps) => {
       }
     );
   }
+
+  useEffect(() => { updatePreview(idTemplate); }, []);
 
   return (form.showPreviewUi ? <Modal
     uid='projects_table_discussions_modal'
