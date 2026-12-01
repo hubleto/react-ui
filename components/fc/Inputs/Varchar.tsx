@@ -63,8 +63,8 @@ export const InputComponent = (props: InputProps) => {
         onChange={(e) => { input.changeValue(e.currentTarget.value)} }
         placeholder={input.description?.placeholder ?? input.description?.title}
         className={
-          ""
-          + (input.invalid ? " is-invalid" : "")
+          (input.cssClass ?? '')
+          + " " + (input.invalid ? " is-invalid" : "")
           + " " + (input.readonly ? "bg-muted" : "")
         }
         disabled={input.readonly}

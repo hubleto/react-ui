@@ -70,6 +70,7 @@ const Table = (props: TableProps) => {
       filters: filters,
       dataView: description?.ui?.dataView,
       view: view,
+      configuration: configuration,
       __IS_AJAX__: '1',
 
       junctionTitle: props.junctionTitle,
@@ -543,6 +544,7 @@ const Table = (props: TableProps) => {
   const [columnSearch, setColumnSearch] = useState(props.columnSearch ?? {});
   const [crudController, setCrudController] = useState(props.crudController ?? '');
   const [csvExportSeparator, setCsvExportSeparator] = useState(',');
+  const [configuration, setConfiguration] = useState(props.configuration ?? '');
   const [context, setContext] = useState(props.context ?? '');
   const [data, setData] = useState(props.data ?? null);
   const [description, setDescription] = useState(props.description ?? {} as TableDescription);
@@ -1830,18 +1832,25 @@ const Table = (props: TableProps) => {
           return <div className="table-container">
             <table>
               <thead>
+                {/* <tr>
+                  {columnKeys.map((columnKey, key) => {
+                    const column = columns[columnKey];
+                    return <th className='text-xs text-gray-400 p-0 text-left font-normal'>{column.header}</th>
+                  })}
+                </tr> */}
                 <tr>
                   {columnKeys.map((columnKey, key) => {
                     const column = columns[columnKey];
+                    const icon = typeIcons[column.description?.type] ?? '';
 
                     return <th key={key} className={orderBy.field == columnKey ? "sorted" : ""}><div>
-                      <div className="title flex gap-2 items-center">
-                        <i className={"text-sm mx-1 text-gray-400 " + (typeIcons[column.description?.type] ?? '')}></i>
+                      <div className="title flex gap-2 items-center min-w-20" title={column.header}>
+                        {icon == '' ? null : <i className={"text-sm mx-1 text-gray-400 " + icon}></i>}
                         {showColumnSearch && column.filter ?
                           column.filter(records, {})
                         : column.header}
                         <div
-                          className="cursor-pointer mr-1"
+                          className="cursor-pointer mr-1 text-gray-200"
                           onClick={() => {
                             let newOrderBy = orderBy;
                             if (newOrderBy.field == columnKey) {
@@ -1856,7 +1865,7 @@ const Table = (props: TableProps) => {
                             onOrderByChange(newOrderBy);
                           }}
                         >
-                          <span className={"icon " + (orderBy.field == columnKey ? "text-primary" : "text-gray-200")}>
+                          <span className={"icon hover:text-primary " + (orderBy.field == columnKey ? "text-primary" : "")}>
                             {orderBy.field == columnKey ?
                               <i className={'fas fa-sort' + (orderBy.direction == 'desc' ? '-down' : orderBy.direction == 'asc' ? '-up' : '')}></i>
                             : <i className={'fas fa-sort'}></i>}

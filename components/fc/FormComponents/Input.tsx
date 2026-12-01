@@ -17,7 +17,7 @@ import InputFile from "../Inputs/File";
 import InputImage from "../Inputs/Image";
 
 const Input = (props: any) => {
-  const { field, content, renderOnlyInputField, customInputProps, debug, children } = props;
+  const { field, content, noWrapper, renderOnlyInputField, customInputProps, debug, children } = props;
 
   const form = React.useContext(FormMetaContext);
   const description = form.description;
@@ -125,8 +125,16 @@ const Input = (props: any) => {
   }
 
   let finalContent = null;
+  let bodyContent = null;
 
-  if (content) finalContent = content;
+  if (content) bodyContent = content;
+  else bodyContent = <>
+    {icon && <div className="input-icon"><i className={icon}></i></div>}
+    {input}
+    {inputDescription.info}
+  </>;
+
+  if (noWrapper) finalContent = bodyContent;
   else finalContent = <div
     id={form.uid + '_' + field}
     title={title}
@@ -143,11 +151,9 @@ const Input = (props: any) => {
       : null}
     </label>}
     <div className="input-body">
-      {icon && <div className="input-icon"><i className={icon}></i></div>}
-      {input}
-      {inputDescription.info}
+      {bodyContent}
     </div>
-  </div>;
+  </div>
 
   return finalContent;
 

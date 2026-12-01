@@ -190,7 +190,7 @@ const Input = forwardRef<InputMeta, InputProps>((props, ref) => {
     return (
       "hubleto component input"
       + " " + (inputClassName ?? "")
-      + " " + (cssClass ?? "")
+      // + " " + (cssClass ?? "")
       + " " + (changed ? 'changed' : '')
       + " " + (invalid ? 'invalid' : '')
       + " " + (readonly ? "readonly" : "")

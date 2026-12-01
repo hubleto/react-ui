@@ -22,13 +22,21 @@ const InputComponent = (props: BooleanInputProps) => {
 
   return <div className='list horizontal'>
     <div
-      className={'btn btn-list-item p-0 ' + (input.value ? (props.yesBtnClass ?? 'btn-success') : 'btn-transparent')}
+      className={
+        (input.cssClass ?? '')
+        + ' ' + 'btn btn-list-item p-0'
+        + ' ' + (input.value ? (props.yesBtnClass ?? 'btn-success') : 'btn-transparent')
+      }
       onClick={() => { if (!input.readonly) input.changeValue(1)}}
     >
       <span className='text text-nowrap'>{props.yesText ?? (input.description.title ?? <i className='fas fa-check'></i>)}</span>
     </div>
     <div
-      className={'btn btn-list-item p-0 ' + (input.value ? 'btn-transparent' : (props.noBtnClass ?? 'btn-danger'))}
+      className={
+        (input.cssClass ?? '')
+        + ' ' + 'btn btn-list-item p-0'
+        + ' ' + (input.value ? 'btn-transparent' : (props.noBtnClass ?? 'btn-danger'))
+      }
       onClick={() => { if (!input.readonly) input.changeValue(0)}}
     >
       <span className='text text-nowrap'>{props.noText ?? <i className='fas fa-times'></i>}</span>

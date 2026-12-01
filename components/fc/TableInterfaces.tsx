@@ -23,6 +23,7 @@ export interface TableInputs {
 }
 
 export type TableSelectionMode = '' | 'single' | 'multiple' | undefined | null;
+export type TableViews = 'table' | 'list' | 'cards' | 'plain-table' | undefined | null;
 
 export interface TablePermissions {
   canCreate?: boolean,
@@ -90,6 +91,7 @@ export interface TableProps {
   componentName?: string,
   parentApp?: string,
   uid?: string,
+  configuration?: string,
   description?: TableDescription,
   descriptionSource?: 'props' | 'request' | 'both',
   recordId?: any,
@@ -124,7 +126,7 @@ export interface TableProps {
   fulltextSearch?: string,
   columnSearch?: any,
   filters?: any,
-  view?: string,
+  view?: TableViews,
   invalidInputs?: Array<TableInvalidInput>,
   crudController?: string,
   junctionTitle?: string,

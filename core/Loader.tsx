@@ -522,4 +522,8 @@ export class HubletoReactUi {
     );
   }
 
+  dateFormat(value: string, format?: string): string {
+    return value;
+  }
+
 }
