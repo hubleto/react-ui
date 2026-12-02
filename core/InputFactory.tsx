@@ -30,7 +30,6 @@ export function InputFactory(inputProps: any): React.JSX.Element {
       if (typeof description.reactComponent === 'string' && description.reactComponent !== '') {
         inputToRender = globalThis.hubleto.renderReactElement(description.reactComponent, inputProps) ?? <></>;
       } else if (InputCustomizer.hasFactory(inputType)) {
-        console.log('hasda');
         inputToRender = InputCustomizer.getFactory(inputType)(inputProps);
       } else {
         switch (inputType) {
