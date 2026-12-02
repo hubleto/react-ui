@@ -7,6 +7,7 @@ import { FormMetaContext } from "../Form";
 import request from "@hubleto/react-ui/core/Request";
 import { type ModalMeta } from "../ModalInterfaces";
 import { useRecordField } from "../FormRecordStore";
+import Spinner from "../Spinner";
 
 export interface PrintPreviewUiProps {}
 
@@ -17,6 +18,7 @@ const PrintPreviewUi = React.memo((props: PrintPreviewUiProps) => {
   const idTemplate: number = useRecordField('id_template', 0);
 
   const [htmlPreview, setHtmlPreview] = useState('');
+  const [generatingPdf, setGeneratingPdf] = useState(false);
 
   const updatePreview = (idTemplate: number) => {
     request.post(
@@ -95,10 +97,11 @@ const PrintPreviewUi = React.memo((props: PrintPreviewUiProps) => {
             <button
               className='btn btn-add-outline btn-large'
               onClick={() => {
+                setGeneratingPdf(true);
                 generatePdf();
               }}
             >
-              <span className='icon'><i className='fas fa-file-pdf'></i></span>
+              <span className='icon'>{generatingPdf ? <Spinner size="xs" /> : <i className='fas fa-file-pdf'></i>}</span>
               <span className='text'>{T.translate('Generate PDF')}</span>
             </button>
             <button
