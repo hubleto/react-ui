@@ -347,7 +347,7 @@ const Table = (props: TableProps) => {
           default:
             columnSearchInput = <input
               placeholder={column?.title}
-              className='w-full'
+              className='w-full min-w-16'
               onKeyUp={(event: any) => {
                 if (event.keyCode == 13) {
                   columnSearchAddNew(columnName, event.currentTarget.value);
