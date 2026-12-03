@@ -76,7 +76,7 @@ const Input = (props: any) => {
     ...customInputProps,
   };
 
-  let input = <InputFactory {...inputProps} />
+  let input = props.children ?? <InputFactory {...inputProps} />;
 
   // if (inputDescription.enumValues) {
   //   input = <InputEnumValues {...inputProps} />;
