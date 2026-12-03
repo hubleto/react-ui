@@ -66,7 +66,7 @@ export interface TableUi {
   filters?: any,
   customFilters?: any,
   moreActions?: any,
-  dataView?: any,
+  // dataView?: any,
   orderBy?: TableOrderBy,
   selectionMode?: TableSelectionMode,
 }

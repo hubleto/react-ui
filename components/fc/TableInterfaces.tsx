@@ -23,7 +23,7 @@ export interface TableInputs {
 }
 
 export type TableSelectionMode = '' | 'single' | 'multiple' | undefined | null;
-export type TableViews = 'table' | 'list' | 'cards' | 'plain-table' | undefined | null;
+export type TableViews = 'table' | 'list' | 'cards' | 'plain-table' | 'tree' | undefined | null;
 
 export interface TablePermissions {
   canCreate?: boolean,
@@ -52,9 +52,9 @@ export interface TableUi {
   filters?: any,
   customFilters?: any,
   moreActions?: any,
-  dataView?: any,
   orderBy?: TableOrderBy,
   selectionMode?: TableSelectionMode,
+  view?: string,
 }
 
 export interface TableDescription {

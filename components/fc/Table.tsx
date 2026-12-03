@@ -68,8 +68,7 @@ const Table = (props: TableProps) => {
       where: props.where,
 
       filters: filters,
-      dataView: description?.ui?.dataView,
-      view: view,
+      view: view ?? description?.ui?.view,
       configuration: configuration,
       __IS_AJAX__: '1',
 
@@ -1310,14 +1309,14 @@ const Table = (props: TableProps) => {
 
   const renderDefaultSidebarFilter = (): null|React.JSX.Element => {
     if (description?.ui?.filters && ! sidebarFilterHidden) {
-      return <div className="flex flex-col gap-2 text-nowrap">
+      return <div className="table-sidebar-filter-inner">
         {Object.keys(description.ui.filters).map((filterName) => {
           const filter = description.ui.filters[filterName];
           const filterValue = filters[filterName] ?? (filter.default ?? null);
 
           return <div key={filterName}>
             {filter.title
-              ? <div className='bg-primary/10 p-1 text-sm dark:text-white dark:bg-slate-800'>{filter.title}</div>
+              ? <div className='table-sidebar-filter-group'>{filter.title}</div>
               : null
             }
             <div className={"list dense" + (filter.direction == "horizontal" ? " horizontal" : "")}>
@@ -1762,227 +1761,244 @@ const Table = (props: TableProps) => {
   const renderDefaultRecords = (): React.JSX.Element => {
     const showColumnSearch = description?.ui?.showColumnSearch ?? false;
 
-    switch (description.ui?.dataView) {
-      case 'tree':
-        return renderRecordsAsTree(data?.tree);
-      break;
-      default:
-        const records = getRecordsToDisplay();
-        const columns = getColumns();
-        const columnKeys = Object.keys(columns);
+    const records = getRecordsToDisplay();
+    const columns = getColumns();
+    const columnKeys = Object.keys(columns);
 
-        const typeIcons = {
-          'varchar': 'fas fa-i-cursor',
-          'int': 'fas fa-1',
-          'boolean': 'fas fa-toggle-on',
-        };
+    const typeIcons = {
+      'varchar': 'fas fa-i-cursor',
+      'int': 'fas fa-1',
+      'boolean': 'fas fa-toggle-on',
+    };
 
-        const currentPage = data?.current_page ?? 0;
-        const lastPage = data?.last_page ?? 0;
-        const itemsPerPage = data?.per_page ?? 0;
-        const itemsFrom = data?.from ?? 0;
-        const itemsTo = data?.to ?? 0;
-        const itemsTotal = data?.total ?? 0;
+    const currentPage = data?.current_page ?? 0;
+    const lastPage = data?.last_page ?? 0;
+    const itemsPerPage = data?.per_page ?? 0;
+    const itemsFrom = data?.from ?? 0;
+    const itemsTo = data?.to ?? 0;
+    const itemsTotal = data?.total ?? 0;
 
-        if (view == 'plain-table') {
-          return <table className='table-default dense'>
-            <thead>
-              <tr>
-                {columnKeys.map((colName, columnIndex) => {
-                  const column = description?.columns[colName];
-                  return <th className='border-none'>{column?.title}</th>;
-                })}
-              </tr>
-            </thead>
-            <tbody>
-              {records.map((row, rowIndex) => {
-                return <tr key={rowIndex}>
-                  {columnKeys.map((colName, columnIndex) => {
-                    const val = row['_LOOKUP[' + colName + ']'] ?? row[colName];
-                    return <td className='border-none'>{
-                      (typeof val === 'object' && val !== null) ? val['_LOOKUP'] : val
-                    }</td>;
-                  })}
-                </tr>;
+    let previousPages: any = [];
+    for (let i = Math.max(currentPage - 5, 1); i < currentPage; i++) previousPages.push(i);
+
+    let nextPages: any = [];
+    for (let i = currentPage + 1; i <= Math.min(currentPage + 5, lastPage); i++) nextPages.push(i);
+
+    let orderBy = description?.ui?.orderBy ?? null;
+    if (!orderBy) orderBy = {field: '', direction: ''};
+
+    if (view == 'plain-table') {
+      return <table className='table-default dense'>
+        <thead>
+          <tr>
+            {columnKeys.map((colName, columnIndex) => {
+              const column = description?.columns[colName];
+              return <th className='border-none'>{column?.title}</th>;
+            })}
+          </tr>
+        </thead>
+        <tbody>
+          {records.map((row, rowIndex) => {
+            return <tr key={rowIndex}>
+              {columnKeys.map((colName, columnIndex) => {
+                const val = row['_LOOKUP[' + colName + ']'] ?? row[colName];
+                return <td className='border-none'>{
+                  (typeof val === 'object' && val !== null) ? val['_LOOKUP'] : val
+                }</td>;
               })}
-            </tbody>
-          </table>;
-        } else if (view == 'cards') {
-          return <div className='flex flex-wrap'>
+            </tr>;
+          })}
+        </tbody>
+      </table>;
+    } else if (view == 'cards') {
+      return <>
+        <div className='flex-dyn gap-2'>
+          {showColumnSearch ? <div className='table-sidebar-filter'>
+            <div className='table-sidebar-filter-inner'><div>
+              <div className='table-sidebar-filter-group'>
+                Filter
+              </div>
+              <div className='list dense'>
+                {columnKeys.map((columnKey, key) => {
+                  const column = columns[columnKey];
+
+                  if (!column.filter) return null;
+
+                  return <button key={key} className="btn btn-transparent btn-small btn-list-item" title={column.header}>
+                    <div className='text text-sm'>{column.filter(records, {})}</div>
+                  </button>;
+                })}
+              </div>
+            </div></div>
+          </div> : null}
+          <div className='flex flex-wrap'>
             {records.map((row, rowIndex) => {
               return renderCard(row, rowIndex);
             })}
-          </div>;
-        } else if (view == 'list') {
-          return <div className='btn-list rounded'>
-            {records.map((row, rowIndex) => {
-              return renderListItem(row, rowIndex);
-            })}
-          </div>;
-        } else {
-          let previousPages: any = [];
-          for (let i = Math.max(currentPage - 5, 1); i < currentPage; i++) previousPages.push(i);
+          </div>
+        </div>
+      </>;
+    } else if (view == 'list') {
+      return <div className='btn-list rounded'>
+        {records.map((row, rowIndex) => {
+          return renderListItem(row, rowIndex);
+        })}
+      </div>;
+    } else if (view == 'tree') {
+      return renderRecordsAsTree(data?.tree);
+    } else {
+      return <div className="table-container">
+        <table>
+          <thead>
+            {/* <tr>
+              {columnKeys.map((columnKey, key) => {
+                const column = columns[columnKey];
+                return <th className='text-xs text-gray-400 p-0 text-left font-normal'>{column.header}</th>
+              })}
+            </tr> */}
+            <tr>
+              {columnKeys.map((columnKey, key) => {
+                const column = columns[columnKey];
+                const icon = typeIcons[column.description?.type] ?? '';
 
-          let nextPages: any = [];
-          for (let i = currentPage + 1; i <= Math.min(currentPage + 5, lastPage); i++) nextPages.push(i);
+                return <th key={key} className={orderBy.field == columnKey ? "sorted" : ""}><div>
+                  <div className="title flex gap-2 items-center min-w-20" title={column.header}>
+                    {icon == '' ? null : <i className={"text-sm mx-1 text-gray-400 " + icon}></i>}
+                    {showColumnSearch && column.filter ?
+                      column.filter(records, {})
+                    : column.header}
+                    <div
+                      className="cursor-pointer mr-1 text-gray-200"
+                      onClick={() => {
+                        let newOrderBy = orderBy;
+                        if (newOrderBy.field == columnKey) {
+                          newOrderBy.direction = (newOrderBy.direction == 'asc' ? 'desc' : 'asc');
+                        } else {
+                          newOrderBy = {
+                            field: columnKey,
+                            direction: 'asc',
+                          };
+                        }
 
-          let orderBy = description?.ui?.orderBy ?? null;
-          if (!orderBy) orderBy = {field: '', direction: ''};
-
-          return <div className="table-container">
-            <table>
-              <thead>
-                {/* <tr>
-                  {columnKeys.map((columnKey, key) => {
-                    const column = columns[columnKey];
-                    return <th className='text-xs text-gray-400 p-0 text-left font-normal'>{column.header}</th>
-                  })}
-                </tr> */}
-                <tr>
-                  {columnKeys.map((columnKey, key) => {
-                    const column = columns[columnKey];
-                    const icon = typeIcons[column.description?.type] ?? '';
-
-                    return <th key={key} className={orderBy.field == columnKey ? "sorted" : ""}><div>
-                      <div className="title flex gap-2 items-center min-w-20" title={column.header}>
-                        {icon == '' ? null : <i className={"text-sm mx-1 text-gray-400 " + icon}></i>}
-                        {showColumnSearch && column.filter ?
-                          column.filter(records, {})
-                        : column.header}
-                        <div
-                          className="cursor-pointer mr-1 text-gray-200"
-                          onClick={() => {
-                            let newOrderBy = orderBy;
-                            if (newOrderBy.field == columnKey) {
-                              newOrderBy.direction = (newOrderBy.direction == 'asc' ? 'desc' : 'asc');
-                            } else {
-                              newOrderBy = {
-                                field: columnKey,
-                                direction: 'asc',
-                              };
-                            }
-
-                            onOrderByChange(newOrderBy);
-                          }}
-                        >
-                          <span className={"icon hover:text-primary " + (orderBy.field == columnKey ? "text-primary" : "")}>
-                            {orderBy.field == columnKey ?
-                              <i className={'fas fa-sort' + (orderBy.direction == 'desc' ? '-down' : orderBy.direction == 'asc' ? '-up' : '')}></i>
-                            : <i className={'fas fa-sort'}></i>}
-                          </span>
-                        </div>
-                      </div>
-                    </div></th>
-                  })}
-                </tr>
-              </thead>
-              <tbody>
-                {records.length == 0 ?
-                  <tr>
-                    <td colSpan={10000}>
-                      <div className='alert alert-info m-4'>Nothing to show here.</div>
-                    </td>
-                  </tr>
-                : records.map((record: any, key: any) => {
-                  return <tr key={key} className={getRowClassName(record)}>
-                    {columnKeys.map((key: any, rowIndex: number) => {
-                      const column = columns[key];
-                      return <td
-                        key={rowIndex}
-                        onClick={() => { if (column.onClick) column.onClick(record)} }
-                        className={record && record.is_closed ? 'striped-45' : ''}
-                      >
-                        {column && column.body ? column.body(
-                          record,
-                          {
-                            rowIndex: rowIndex,
-                            renderEditor: false,
-                          }
-                        ) : null}
-                      </td>
-                    })}
-                  </tr>;
+                        onOrderByChange(newOrderBy);
+                      }}
+                    >
+                      <span className={"icon hover:text-primary " + (orderBy.field == columnKey ? "text-primary" : "")}>
+                        {orderBy.field == columnKey ?
+                          <i className={'fas fa-sort' + (orderBy.direction == 'desc' ? '-down' : orderBy.direction == 'asc' ? '-up' : '')}></i>
+                        : <i className={'fas fa-sort'}></i>}
+                      </span>
+                    </div>
+                  </div>
+                </div></th>
+              })}
+            </tr>
+          </thead>
+          <tbody>
+            {records.length == 0 ?
+              <tr>
+                <td colSpan={10000}>
+                  <div className='alert alert-info m-4'>Nothing to show here.</div>
+                </td>
+              </tr>
+            : records.map((record: any, key: any) => {
+              return <tr key={key} className={getRowClassName(record)}>
+                {columnKeys.map((key: any, rowIndex: number) => {
+                  const column = columns[key];
+                  return <td
+                    key={rowIndex}
+                    onClick={() => { if (column.onClick) column.onClick(record)} }
+                    className={record && record.is_closed ? 'striped-45' : ''}
+                  >
+                    {column && column.body ? column.body(
+                      record,
+                      {
+                        rowIndex: rowIndex,
+                        renderEditor: false,
+                      }
+                    ) : null}
+                  </td>
                 })}
-              </tbody>
-            </table>
-            <div className="table-paginator">
-              {currentPage > 1 ?
-                <div
-                  className="btn btn-white"
-                  onClick={() => onPaginationChange(currentPage - 1, itemsPerPage)}
-                >
-                  <span className="icon"><i className="fas fa-arrow-left"></i></span>
-                </div>
-              : null}
-              {previousPages[0] > 1 ? <>
-                <div
-                  className="btn btn-white"
-                  onClick={() => onPaginationChange(1, itemsPerPage)}
-                >
-                  <span className="text">1</span>
-                </div>
-                <div>...</div>
-              </> : null}
-              {previousPages.map((page: number) => {
-                return <div
-                  className="btn btn-white"
-                  onClick={() => onPaginationChange(page, itemsPerPage)}
-                >
-                  <span className="text">{page}</span>
-                </div>
-              })}
-              <div
-                className="btn btn-white"
-                onClick={() => onPaginationChange(currentPage, itemsPerPage)}
-              >
-                <span className="text font-bold">{currentPage}</span>
-                <span className="text">({itemsFrom} - {itemsTo} / {itemsTotal})</span>
-              </div>
-              {nextPages.map((page: number) => {
-                return <div
-                  className="btn btn-white"
-                  onClick={() => onPaginationChange(page, itemsPerPage)}
-                >
-                  <span className="text">{page}</span>
-                </div>
-              })}
-              {nextPages[nextPages.length - 1] < lastPage ? <>
-                <div>...</div>
-                <div
-                  className="btn btn-white"
-                  onClick={() => onPaginationChange(lastPage, itemsPerPage)}
-                >
-                  <span className="text">{lastPage}</span>
-                </div>
-              </> : null}
-              {currentPage < lastPage ?
-                <div
-                  className="btn btn-white"
-                  onClick={() => onPaginationChange(currentPage + 1, itemsPerPage)}
-                >
-                  <span className="icon"><i className="fas fa-arrow-right"></i></span>
-                </div>
-              : null}
-              <div>
-                <select
-                  value={itemsPerPage}
-                  onChange={(event) => {
-                    onPaginationChange(currentPage, parseInt(event.currentTarget.value));
-                  }}
-                >
-                  <option value={5}>5</option>
-                  <option value={10}>10</option>
-                  <option value={35}>35</option>
-                  <option value={100}>100</option>
-                  <option value={300}>300</option>
-                  <option value={500}>500</option>
-                  <option value={1000}>1000</option>
-                </select>
-              </div>
+              </tr>;
+            })}
+          </tbody>
+        </table>
+        <div className="table-paginator">
+          {currentPage > 1 ?
+            <div
+              className="btn btn-white"
+              onClick={() => onPaginationChange(currentPage - 1, itemsPerPage)}
+            >
+              <span className="icon"><i className="fas fa-arrow-left"></i></span>
             </div>
-          </div>;
-        }
-      break;
+          : null}
+          {previousPages[0] > 1 ? <>
+            <div
+              className="btn btn-white"
+              onClick={() => onPaginationChange(1, itemsPerPage)}
+            >
+              <span className="text">1</span>
+            </div>
+            <div>...</div>
+          </> : null}
+          {previousPages.map((page: number) => {
+            return <div
+              className="btn btn-white"
+              onClick={() => onPaginationChange(page, itemsPerPage)}
+            >
+              <span className="text">{page}</span>
+            </div>
+          })}
+          <div
+            className="btn btn-white"
+            onClick={() => onPaginationChange(currentPage, itemsPerPage)}
+          >
+            <span className="text font-bold">{currentPage}</span>
+            <span className="text">({itemsFrom} - {itemsTo} / {itemsTotal})</span>
+          </div>
+          {nextPages.map((page: number) => {
+            return <div
+              className="btn btn-white"
+              onClick={() => onPaginationChange(page, itemsPerPage)}
+            >
+              <span className="text">{page}</span>
+            </div>
+          })}
+          {nextPages[nextPages.length - 1] < lastPage ? <>
+            <div>...</div>
+            <div
+              className="btn btn-white"
+              onClick={() => onPaginationChange(lastPage, itemsPerPage)}
+            >
+              <span className="text">{lastPage}</span>
+            </div>
+          </> : null}
+          {currentPage < lastPage ?
+            <div
+              className="btn btn-white"
+              onClick={() => onPaginationChange(currentPage + 1, itemsPerPage)}
+            >
+              <span className="icon"><i className="fas fa-arrow-right"></i></span>
+            </div>
+          : null}
+          <div>
+            <select
+              value={itemsPerPage}
+              onChange={(event) => {
+                onPaginationChange(currentPage, parseInt(event.currentTarget.value));
+              }}
+            >
+              <option value={5}>5</option>
+              <option value={10}>10</option>
+              <option value={35}>35</option>
+              <option value={100}>100</option>
+              <option value={300}>300</option>
+              <option value={500}>500</option>
+              <option value={1000}>1000</option>
+            </select>
+          </div>
+        </div>
+      </div>;
     }
   }
 
