@@ -76,9 +76,8 @@ const PrintPreviewUi = React.memo((props: PrintPreviewUiProps) => {
 
   return (form.showPreviewUi ? <Modal
     uid='projects_table_discussions_modal'
-    isOpen={true}
-    type='centered large theme-secondary'
-    showHeader={true}
+    type='right wide theme-secondary'
+    renderHeader={true}
     title={<>
       <h2>{T.translate("Print", 'Hubleto\\Erp\\Loader', 'Components\\Form')}</h2>
     </>}
