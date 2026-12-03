@@ -29,8 +29,8 @@ export function InputFactory(inputProps: any): React.JSX.Element {
     } else {
       if (typeof description.reactComponent === 'string' && description.reactComponent !== '') {
         inputToRender = globalThis.hubleto.renderReactElement(description.reactComponent, inputProps) ?? <></>;
-      } else if (InputCustomizer.hasFactory(inputType)) {
-        inputToRender = InputCustomizer.getFactory(inputType)(inputProps);
+      } else if (InputCustomizer.hasRendererForType(inputType)) {
+        inputToRender = InputCustomizer.getRendererForType(inputType)(inputProps);
       } else {
         switch (inputType) {
           case 'varchar': inputToRender = <InputVarchar {...inputProps} data={null} />; break;

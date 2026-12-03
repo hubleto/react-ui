@@ -1,22 +1,22 @@
-export interface InputFactory {
+export interface InputRenderer {
   inputType: string,
-  factory: any,
+  renderer: any,
 }
 
 export default class InputCustomizer {
 
-  static factories: any = {};
+  static renderers: any = {};
 
-  static setFactory(inputType: string, factory: any) {
-    this.factories[inputType] = factory;
+  static setRendererForType(inputType: string, renderer: any) {
+    this.renderers[inputType] = renderer;
   }
 
-  static hasFactory(inputType: string) {
-    return this.factories.hasOwnProperty(inputType);
+  static hasRendererForType(inputType: string) {
+    return this.renderers.hasOwnProperty(inputType);
   }
 
-  static getFactory(inputType: string) {
-    return this.factories[inputType];
+  static getRendererForType(inputType: string) {
+    return this.renderers[inputType];
   }
 
 }

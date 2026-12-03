@@ -6,7 +6,9 @@ export interface ModalProps {
   type?: string,
   children?: any;
   title?: any;
-  showHeader?: boolean;
+  renderHeader?: boolean;
+  renderFooter?: boolean;
+  renderCloseButton?: boolean;
   headerLeft?: any;
   isOpen?: boolean;
   topMenu?: any;

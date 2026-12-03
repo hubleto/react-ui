@@ -52,7 +52,25 @@ const Modal = (props: ModalProps) => {
       }
     >
       <div className={"modal-inner" + (type === 'inside-parent' ? " !bg-white dark:!bg-gray-900 dark:!border-gray-700" : "")}>
-        {props.children}
+        {props.renderHeader || props.renderFooter ? <>
+          {props.renderHeader ? <div className="modal-header">
+            <div className="modal-header-left"></div>
+            <div className="modal-header-title">{props.title}</div>
+            <div className="modal-header-right">
+              {props.renderCloseButton ?
+                <button className='btn btn-danger' onClick={() => { props.onClose(myself); }}>
+                  <span className='icon'><i className='fas fa-times'></i></span>
+                  <span className='text'>Close</span>
+                </button>
+              : null}
+            </div>
+          </div> : null}
+          <div className="modal-body">
+            {props.children}
+          </div>
+          {props.renderFooter ? <div className="modal-footer">
+          </div> : null}
+        </> : props.children}
       </div>
     </div> : null}
   </ModalMetaContext.Provider>;
