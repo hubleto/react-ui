@@ -83,7 +83,7 @@ const InputComponent = ({ parent }) => {
           </button>
         </div>
       </div>
-      <div className='card-body flex flex-col overflow-y-auto border border-gray-100 m-2'>
+      <div className='card-body flex flex-col overflow-y-auto border border-gray-100 m-2' style={{height:'calc(100vh - 8.5em)'}}>
         <Editor
           className="w-full overflow-y"
           value={textareaValue ?? ''}
