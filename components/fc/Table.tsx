@@ -1811,7 +1811,9 @@ const Table = (props: TableProps) => {
         </tbody>
       </table>;
     } else if (view == 'cards') {
-      return <>
+      return records.length == 0 ?
+        <div className='alert alert-info m-4'>Nothing to show here.</div>
+      :
         <div className='flex-dyn gap-2'>
           {showColumnSearch ? <div className='table-sidebar-filter'>
             <div className='table-sidebar-filter-inner'><div>
@@ -1837,7 +1839,7 @@ const Table = (props: TableProps) => {
             })}
           </div>
         </div>
-      </>;
+      ;
     } else if (view == 'list') {
       return <div className='btn-list rounded'>
         {records.map((row, rowIndex) => {

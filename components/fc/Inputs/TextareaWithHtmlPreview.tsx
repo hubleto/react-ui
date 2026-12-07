@@ -28,7 +28,7 @@ const ValueComponent = ({ parent }) => {
 
 const InputComponent = ({ parent }) => {
   const input = React.useContext(InputMetaContext);
-  // const refPreview = React.createRef();
+  const textareaValue = parent.textareaValue ?? '';
 
   let editorStyle: any = {
     overflow: 'auto',
@@ -38,31 +38,17 @@ const InputComponent = ({ parent }) => {
   };
   let wrapperStyle: any = {};
 
-  // if (this.state.isFullscreen) {
-  //   wrapperStyle.position = 'absolute';
-  //   wrapperStyle.left = '0px';
-  //   wrapperStyle.top = '0px';
-  //   wrapperStyle.width = '100%';
-  //   // wrapperStyle.height = '100vh';
-  //   wrapperStyle.background = 'white';
-  //   wrapperStyle.padding = '1em';
-  //   wrapperStyle.zIndex = 9999999;
-  //   // editorStyle.height = 'calc(100vh - 10em)';
-  // } else {
-  //   wrapperStyle.width = '100%';
-  // }
-
   if (parent.showPreview) {
     return <div className='card w-full'>
       <div className='card-header'>
         <div>
-          {translate('Preview', 'Hubleto\\Erp\\Loader', 'Components\\Inputs\\TextareaWithHtmlPreview')}
+          {/* {translate('Preview', 'Hubleto\\Erp\\Loader', 'Components\\Inputs\\TextareaWithHtmlPreview')} */}
           <button
-            className='btn btn-small btn-transparent ml-2'
+            className='btn btn-small btn-transparent'
             onClick={() => { parent.setShowPreview(false); }}
           >
-            <span className='icon'><i className='fas fa-code'></i></span>
-            <span className='text'>{translate('Show source', 'Hubleto\\Erp\\Loader','Components\\Inputs\\TextareaWithHtmlPreview')}</span>
+            <span className='icon'><i className='fas fa-pencil'></i></span>
+            <span className='text'>{translate('Edit', 'Hubleto\\Erp\\Loader','Components\\Inputs\\TextareaWithHtmlPreview')}</span>
           </button>
         </div>
         {/* <div>
@@ -76,26 +62,22 @@ const InputComponent = ({ parent }) => {
         </div> */}
       </div>
       <div className='card-body w-full'>
-        <iframe
-          // ref={refPreview}
+        {textareaValue == '' ? <div className='bg-gray-100 p-12 text-center'>Empty</div>
+        : <iframe
           src="about:blank"
           className='w-full min-h-64'
           srcDoc={parent.textareaValue}
-        />
-        {/* <HtmlFrame
-          ref={refPreview}
-          className='w-full min-h-96 '
-          content={parent.textareaValue}
-        /> */}
+        />}
       </div>
     </div>;
   } else {
+
     return <div className='card h-full'>
       <div className='card-header'>
         <div>
-          {translate('Source', 'Hubleto\\Erp\\Loader', 'Components\\Inputs\\TextareaWithHtmlPreview')}
+          {/* {translate('Source', 'Hubleto\\Erp\\Loader', 'Components\\Inputs\\TextareaWithHtmlPreview')} */}
           <button
-            className='btn btn-small btn-transparent ml-2'
+            className='btn btn-small btn-transparent'
             onClick={() => { parent.setShowPreview(true); }}
           >
             <span className='icon'><i className='fas fa-eye'></i></span>
@@ -115,7 +97,7 @@ const InputComponent = ({ parent }) => {
       <div className='card-body flex flex-col overflow-y-auto'>
         <Editor
           className="w-full overflow-y"
-          value={parent.textareaValue ?? ''}
+          value={textareaValue ?? ''}
           onValueChange={(newValue) => {
             parent.setTextareaValue(newValue);
             input.changeValue(newValue)
