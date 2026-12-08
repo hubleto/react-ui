@@ -1,9 +1,5 @@
 import React, { useState } from 'react'
-import Editor from 'react-simple-code-editor';
-import { highlight, languages } from 'prismjs/components/prism-core';
-import 'prismjs/components/prism-markup';
-//@ts-ignore
-import 'prismjs/themes/prism.css'; //Example style, you can use another
+import CodeEditor from '@uiw/react-textarea-code-editor';
 import Translator from "@hubleto/react-ui/core/Translator";
 import Input, { type InputMeta, InputMetaContext, type InputProps } from "../Input";
 
@@ -84,16 +80,19 @@ const InputComponent = ({ parent }) => {
         </div>
       </div>
       <div className='card-body flex flex-col overflow-y-auto border border-gray-100 m-2' style={{height:'calc(100vh - 8.5em)'}}>
-        <Editor
-          className="w-full overflow-y"
-          value={textareaValue ?? ''}
-          onValueChange={(newValue) => {
-            parent.setTextareaValue(newValue);
-            input.changeValue(newValue)
+        <CodeEditor
+          // className="w-full overflow-y"
+          value={textareaValue}
+          language="html"
+          onChange={(e) => {
+            parent.setTextareaValue(e.target.value);
+            input.changeValue(e.target.value)
           }}
-          highlight={code => highlight(code, languages.markup)}
-          padding={10}
-          style={editorStyle}
+          style={{
+            overflow: "initial",
+            backgroundColor: "#2a2a2a",
+            fontFamily: 'ui-monospace,SFMono-Regular,SF Mono,Consolas,Liberation Mono,Menlo,monospace',
+          }}
         />
       </div>
     </div>;
