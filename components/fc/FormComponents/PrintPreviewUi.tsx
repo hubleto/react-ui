@@ -21,32 +21,22 @@ const PrintPreviewUi = React.memo((props: PrintPreviewUiProps) => {
   const [generatingPdf, setGeneratingPdf] = useState(false);
 
   const updatePreview = (idTemplate: number) => {
-    request.post(
-      'documents/api/get-preview-html',
-      {
-        model: form.model,
-        recordId: form.id,
-        idTemplate: idTemplate,
-      },
-      {},
-      (result: any) => {
-        setHtmlPreview(result.html);
-      }
-    );
-  }
-
-  const showPreviewVars = (): void => {
-    request.post(
-      'documents/api/get-preview-vars',
-      {
-        model: form.model,
-        recordId: form.id,
-      },
-      {},
-      (vars: any) => {
-        setHtmlPreview('<pre>' + JSON.stringify(vars.vars, null, 2) + '</pre>');
-      }
-    );
+    if (idTemplate > 0) {
+      request.post(
+        'documents/api/get-preview-html',
+        {
+          model: form.model,
+          recordId: form.id,
+          idTemplate: idTemplate,
+        },
+        {},
+        (result: any) => {
+          setHtmlPreview(result.html);
+        }
+      );
+    } else {
+      setHtmlPreview('');
+    }
   }
 
   const generatePdf = (): void => {
@@ -72,7 +62,7 @@ const PrintPreviewUi = React.memo((props: PrintPreviewUiProps) => {
     );
   }
 
-  useEffect(() => { updatePreview(idTemplate); }, []);
+  useEffect(() => { updatePreview(idTemplate); }, [idTemplate]);
 
   return (form.showPreviewUi ? <Modal
     uid='projects_table_discussions_modal'

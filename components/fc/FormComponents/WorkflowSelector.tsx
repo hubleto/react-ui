@@ -22,7 +22,7 @@ const WorkflowSelector = (props: WorkflowSelectorProps) => {
   const [history, setHistory] = useState(null);
   const [changeWorkflow, setChangeWorkflow] = useState(false);
   const [isInitialized, setIsInitialized] = useState(false);
-  const [readonly, setReadonly] = useState(form.readonly);
+  const [readonly, setReadonly] = useState(false);
 
   const loadData = (onSuccess?: any): void => {
 
