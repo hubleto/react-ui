@@ -107,13 +107,15 @@ const Form = (props: FormProps) => {
 
     let tabs = {
       ...(props.tabs ?? {}),
-      ...(FormCustomizer.getTabs(props.componentName) ?? {})
+      ...(FormCustomizer.getTabs(props.componentName, props.parentApp) ?? {})
     };
 
+    // tabs registered with mount() are mounted with the current record; tabs not mounted are removed
     for (let i in tabs) {
       if (tabs[i].mount) {
         const mounted = tabs[i].mount(myself);
         if (mounted) tabs[i] = mounted;
+        else delete tabs[i];
       }
     }
 
@@ -225,6 +227,9 @@ const Form = (props: FormProps) => {
   //////////////////////////////////
 
   useEffect(() => { setTabs(getTabs()); }, []);
+  // recompute tabs when the record is loaded (also after the first save of a new record),
+  // so that mount() callbacks of tabs see the loaded record
+  useEffect(() => { if (dataLoaded) setTabs(getTabs()); }, [dataLoaded, id]);
   useEffect(() => {
     globalThis.hubleto.reactElements[props.uid] = myself;
   }, [props.uid]);
@@ -811,7 +816,7 @@ const Form = (props: FormProps) => {
   };
 
   const renderDefaultHeaderExtraButtons = (): React.JSX.Element => {
-    const headerExtraButtons = FormCustomizer.getFormHeaderExtraButtons(props.componentName);
+    const headerExtraButtons = FormCustomizer.getFormHeaderExtraButtons(props.componentName, props.parentApp);
     if (headerExtraButtons && headerExtraButtons.length > 0) {
       return <div className={cssClassNamePrefix + "-header-buttons"}>{headerExtraButtons.map((btnMeta: any, key: any) => {
         const button = btnMeta.mount(myself);
@@ -831,7 +836,7 @@ const Form = (props: FormProps) => {
   };
 
   const renderDefaultFooterExtraButtons = (): React.JSX.Element => {
-    const footerExtraButtons = FormCustomizer.getFormFooterExtraButtons(props.componentName);
+    const footerExtraButtons = FormCustomizer.getFormFooterExtraButtons(props.componentName, props.parentApp);
     if (footerExtraButtons && footerExtraButtons.length > 0) {
       return <div className={cssClassNamePrefix + "-footer-buttons"}>{footerExtraButtons.map((btnMeta: any, key: any) => {
         const button = btnMeta.mount(myself);
@@ -1148,7 +1153,7 @@ const Form = (props: FormProps) => {
     getTitleAsText, setShowPreviewUi, changeRecord,
     showPreviewUi, description,
     changeField, setReadonly, recordStore, getRecord,
-    activeTabUid,
+    activeTabUid, setActiveTabUid,
     reload,
     openNextRecord, openPrevRecord,
 

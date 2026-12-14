@@ -69,6 +69,7 @@ const Table = (props: TableProps) => {
 
       filters: filters,
       view: view ?? description?.ui?.view,
+      treeExpandAll: treeFullLoad ? 1 : 0,
       configuration: configuration,
       __IS_AJAX__: '1',
 
@@ -587,13 +588,41 @@ const Table = (props: TableProps) => {
   const [showColumnConfigScreen, setShowColumnConfigScreen] = useState(false);
   const [collapsedNodeIds, setCollapsedNodeIds] = useState([]);
 
+  // tree view (view='tree'): lazy loaded children, expanded nodes are remembered in localStorage
+  const treeStorageKey = 'hubleto-table-tree-expanded-' + (props.tag ?? props.model ?? '');
+  const [treeChildren, setTreeChildren] = useState<any>({});
+  const [treeLoadingNodeIds, setTreeLoadingNodeIds] = useState<Array<number>>([]);
+  const [treeFullLoad, setTreeFullLoad] = useState<boolean>(false);
+  const [treeExpandedNodeIds, setTreeExpandedNodeIds] = useState<null | 'all' | Array<number>>(() => {
+    try {
+      const stored = JSON.parse(localStorage.getItem(treeStorageKey) ?? 'null');
+      return Array.isArray(stored) ? stored : null;
+    } catch (e) {
+      return null;
+    }
+  });
+
   //////////////////////////////////
   // useEffect*()
   //////////////////////////////////
 
   useEffect(() => { globalThis.hubleto.reactElements[uid] = myself; }, [uid]);
   // useEffect(() => { loadDescriptionAndData(); }, []);
-  useEffect(() => { loadDescriptionAndData(); }, [page, itemsPerPage, filterBy, columnSearch, fulltextSearch, filters, orderBy]);
+  useEffect(() => { loadDescriptionAndData(); }, [page, itemsPerPage, filterBy, columnSearch, fulltextSearch, filters, orderBy, view, treeFullLoad]);
+  useEffect(() => { setTreeChildren({}); }, [data]);
+  useEffect(() => {
+    if (!Array.isArray(treeExpandedNodeIds)) return;
+    try { localStorage.setItem(treeStorageKey, JSON.stringify(treeExpandedNodeIds)); } catch (e) { }
+  }, [treeExpandedNodeIds]);
+  useEffect(() => {
+    // lazy tree: load children of expanded nodes which were not loaded yet
+    if (view != 'tree' || data?.treeMode != 'lazy') return;
+    getTreeRows().forEach((row: any) => {
+      if (row.expanded && !row.childrenLoaded && !treeLoadingNodeIds.includes(row.record.id)) {
+        loadTreeChildren(row.record.id);
+      }
+    });
+  }, [data, treeChildren, treeExpandedNodeIds]);
   useEffect(() => {
     if (!props.parentForm) {
       if (fulltextSearch == '') {
@@ -734,6 +763,96 @@ const Table = (props: TableProps) => {
   //   }
   // }
 
+
+  //////////////////////////////////
+  // tree*()
+  //////////////////////////////////
+
+  /**
+   * Loads children of one node of the lazy tree and caches them.
+   */
+  const loadTreeChildren = (idParent: number): void => {
+    setTreeLoadingNodeIds((ids: Array<number>) => [...ids.filter((i) => i != idParent), idParent]);
+    request.get(
+      getEndpointUrl('loadTableData'),
+      { ...getEndpointParams(), view: 'tree', treeParentId: idParent, treeExpandAll: 0 },
+      (result: any) => {
+        setTreeLoadingNodeIds((ids: Array<number>) => ids.filter((i) => i != idParent));
+        setTreeChildren((cache: any) => ({ ...cache, [idParent]: result?.records ?? [] }));
+      },
+      () => {
+        setTreeLoadingNodeIds((ids: Array<number>) => ids.filter((i) => i != idParent));
+      }
+    );
+  }
+
+  /**
+   * Returns loaded tree nodes grouped by the ID of their parent (0 = roots).
+   */
+  const getTreeChildrenMap = (): any => {
+    const map: any = {};
+    const records = (data?.records ?? []).filter((r: any) => r && r.id);
+
+    if (data?.treeMode == 'full') {
+      const loadedIds: any = {};
+      records.forEach((r: any) => { loadedIds[r.id] = true; });
+      records.forEach((r: any) => {
+        const idParent = loadedIds[r._TREE_ID_PARENT] ? r._TREE_ID_PARENT : 0;
+        if (!map[idParent]) map[idParent] = [];
+        map[idParent].push(r);
+      });
+    } else {
+      map[0] = records;
+      Object.keys(treeChildren).forEach((idParent) => { map[idParent] = treeChildren[idParent]; });
+    }
+
+    return map;
+  }
+
+  const isTreeNodeExpanded = (id: number, level: number): boolean => {
+    if (data?.treeSearch || treeExpandedNodeIds === 'all') return true;
+    if (treeExpandedNodeIds === null) return level < (data?.treeDefaultExpandedLevels ?? 0);
+    return treeExpandedNodeIds.includes(id);
+  }
+
+  /**
+   * Returns visible rows of the tree in display order: [ { record, level, childrenCount, expanded, childrenLoaded } ].
+   */
+  const getTreeRows = (): Array<any> => {
+    const map = getTreeChildrenMap();
+    const rows: Array<any> = [];
+    const visited: any = {};
+
+    const walk = (idParent: any, level: number) => {
+      (map[idParent] ?? []).forEach((record: any) => {
+        if (visited[record.id]) return;
+        visited[record.id] = true;
+        const childrenCount = record._TREE_CHILDREN_COUNT ?? (map[record.id]?.length ?? 0);
+        const expanded = childrenCount > 0 && isTreeNodeExpanded(record.id, level);
+        rows.push({
+          record: record,
+          level: level,
+          childrenCount: childrenCount,
+          expanded: expanded,
+          childrenLoaded: data?.treeMode == 'full' || map[record.id] !== undefined,
+        });
+        if (expanded) walk(record.id, level + 1);
+      });
+    };
+
+    walk(0, 0);
+    return rows;
+  }
+
+  const toggleTreeNode = (id: number, rows: Array<any>): void => {
+    let expandedIds: Array<number> = Array.isArray(treeExpandedNodeIds)
+      ? treeExpandedNodeIds
+      : rows.filter((r: any) => r.expanded).map((r: any) => r.record.id)
+    ;
+    if (expandedIds.includes(id)) expandedIds = expandedIds.filter((i) => i != id);
+    else expandedIds = [...expandedIds, id];
+    setTreeExpandedNodeIds(expandedIds);
+  }
 
   //////////////////////////////////
   // form*()
@@ -1255,7 +1374,7 @@ const Table = (props: TableProps) => {
 
     buttons.push(<div className='btn-group'>
       <button
-        className={'btn ' + (view != 'plain-table' && view != 'cards' && view != 'list' ? 'btn-primary' : 'btn-transparent')}
+        className={'btn ' + (view != 'plain-table' && view != 'cards' && view != 'list' && view != 'tree' && view != 'tree-list' ? 'btn-primary' : 'btn-transparent')}
         onClick={() => { setView(''); }}
       >
         <span className="icon"><i className="fas fa-table"></i></span>
@@ -1278,8 +1397,33 @@ const Table = (props: TableProps) => {
       >
         <span className="icon"><i className="fas fa-file-lines"></i></span>
       </button>
-     
+      {props.view == 'tree' || description?.ui?.view == 'tree' || description?.ui?.showTreeViewButton ? <button
+        className={'btn ' + (view == 'tree' ? 'btn-primary' : 'btn-transparent')}
+        onClick={() => { setView('tree'); }}
+      >
+        <span className="icon"><i className="fas fa-sitemap"></i></span>
+      </button> : null}
     </div>);
+
+    if (view == 'tree') {
+      buttons.push(<div className='btn-group'>
+        <button
+          className='btn btn-transparent'
+          title={T.translate('Expand all')}
+          onClick={() => { setTreeExpandedNodeIds('all'); setTreeFullLoad(true); }}
+        >
+          <span className="icon"><i className="fas fa-angles-down"></i></span>
+        </button>
+        <button
+          className='btn btn-transparent'
+          title={T.translate('Collapse all')}
+          onClick={() => { setTreeExpandedNodeIds([]); }}
+        >
+          <span className="icon"><i className="fas fa-angles-up"></i></span>
+        </button>
+      </div>);
+    }
+
     return <>{buttons.map((button) => button)}</>;
   }
 
@@ -1701,24 +1845,18 @@ const Table = (props: TableProps) => {
         {nodes.map((node, index) => {
           const hasChildren = node.CHILDREN && node.CHILDREN.length > 0;
           const isExpanded = !collapsedNodeIds.includes(node.id);
-          return <div className='list-item'>
+          return <div key={node.id ?? index} className='list-item'>
             <div className='flex gap-2 justify-between'>
               {hasChildren ?
                 <div>
                   <button
                     className='btn btn-transparent btn-list-item w-full'
                     onClick={() => {
-                      let newCollapsedNodeIds = collapsedNodeIds;
-                      if (newCollapsedNodeIds.includes(node.id)) {
-                        for (let i in newCollapsedNodeIds) {
-                          if (newCollapsedNodeIds[i] == node.id) {
-                            delete newCollapsedNodeIds[i];
-                          }
-                        }
+                      if (collapsedNodeIds.includes(node.id)) {
+                        setCollapsedNodeIds(collapsedNodeIds.filter((i: any) => i != node.id));
                       } else {
-                        newCollapsedNodeIds.push(node.id);
+                        setCollapsedNodeIds([...collapsedNodeIds, node.id]);
                       }
-                      setCollapsedNodeIds(newCollapsedNodeIds);
                     }}
                   >
                     <span className='icon'><i className={'fas fa-' + (isExpanded ? 'chevron-up' : 'chevron-down')}></i></span>
@@ -1742,7 +1880,7 @@ const Table = (props: TableProps) => {
                 <button
                   className='btn btn-transparent btn-list-item w-full'
                   onClick={() => {
-                    openForm(-1);
+                    openForm(-1, { [(description as any)?.tree?.parentColumn ?? data?.treeParentColumn ?? 'id_parent']: node.id });
                   }}
                 >
                   <span className='icon'><i className='fas fa-plus'></i></span>
@@ -1786,6 +1924,12 @@ const Table = (props: TableProps) => {
 
     let orderBy = description?.ui?.orderBy ?? null;
     if (!orderBy) orderBy = {field: '', direction: ''};
+
+    const isTree = view == 'tree' && !!data?.treeMode;
+    const treeRows = isTree ? getTreeRows() : [];
+    const rowsToRender = isTree ? treeRows.map((r: any) => r.record) : records;
+    const treeParentColumn = data?.treeParentColumn ?? 'id_parent';
+    const canCreateInTree = !readonly && description?.permissions?.canCreate;
 
     if (view == 'plain-table') {
       return <table className='table-default dense'>
@@ -1846,8 +1990,8 @@ const Table = (props: TableProps) => {
           return renderListItem(row, rowIndex);
         })}
       </div>;
-    } else if (view == 'tree') {
-      return renderRecordsAsTree(data?.tree);
+    } else if (view == 'tree-list') {
+      return renderRecordsAsTree(data?.tree ?? []);
     } else {
       return <div className="table-container">
         <table>
@@ -1859,6 +2003,7 @@ const Table = (props: TableProps) => {
               })}
             </tr> */}
             <tr>
+              {isTree ? <th className='table-tree-cell'></th> : null}
               {columnKeys.map((columnKey, key) => {
                 const column = columns[columnKey];
                 const icon = typeIcons[column.description?.type] ?? '';
@@ -1897,14 +2042,42 @@ const Table = (props: TableProps) => {
             </tr>
           </thead>
           <tbody>
-            {records.length == 0 ?
+            {rowsToRender.length == 0 ?
               <tr>
                 <td colSpan={10000}>
                   <div className='alert alert-info m-4'>Nothing to show here.</div>
                 </td>
               </tr>
-            : records.map((record: any, key: any) => {
-              return <tr key={key} className={getRowClassName(record)}>
+            : rowsToRender.map((record: any, key: any) => {
+              const treeRow = isTree ? treeRows[key] : null;
+              return <tr
+                key={treeRow ? 'tree-' + record.id : key}
+                className={getRowClassName(record) + (treeRow && data?.treeSearch && !record._TREE_MATCH ? ' opacity-60' : '')}
+              >
+                {treeRow ? <td className='table-tree-cell whitespace-nowrap'>
+                  <div className='flex items-center gap-1' style={{ paddingLeft: (treeRow.level * 1.25) + 'rem' }}>
+                    {treeRow.childrenCount > 0 ?
+                      <button
+                        className='btn btn-transparent btn-small'
+                        disabled={!!data?.treeSearch}
+                        onClick={(e) => { e.stopPropagation(); toggleTreeNode(record.id, treeRows); }}
+                      >
+                        <span className='icon'>{treeLoadingNodeIds.includes(record.id)
+                          ? <Spinner size='xs' />
+                          : <i className={'fas fa-' + (treeRow.expanded ? 'chevron-down' : 'chevron-right')}></i>
+                        }</span>
+                        <span className='text text-xs text-gray-400'>{treeRow.childrenCount}</span>
+                      </button>
+                    : <span className='inline-block w-8'></span>}
+                    {canCreateInTree ? <button
+                      className='btn btn-transparent btn-small'
+                      title={T.translate('Add child')}
+                      onClick={(e) => { e.stopPropagation(); openForm(-1, { [treeParentColumn]: record.id }); }}
+                    >
+                      <span className='icon'><i className='fas fa-plus'></i></span>
+                    </button> : null}
+                  </div>
+                </td> : null}
                 {columnKeys.map((key: any, rowIndex: number) => {
                   const column = columns[key];
                   return <td
@@ -1925,7 +2098,7 @@ const Table = (props: TableProps) => {
             })}
           </tbody>
         </table>
-        <div className="table-paginator">
+        {isTree ? null : <div className="table-paginator">
           {currentPage > 1 ?
             <div
               className="btn btn-white"
@@ -1999,7 +2172,7 @@ const Table = (props: TableProps) => {
               <option value={1000}>1000</option>
             </select>
           </div>
-        </div>
+        </div>}
       </div>;
     }
   }
@@ -2217,6 +2390,9 @@ const Table = (props: TableProps) => {
     tag, setTag,
     uid, setUid,
     view, setView,
+    treeExpandedNodeIds, setTreeExpandedNodeIds,
+    treeFullLoad, setTreeFullLoad,
+    loadTreeChildren, getTreeRows,
 
     reload, loadDescriptionAndData,
     openForm, closeForm, setRecordFormUrl,

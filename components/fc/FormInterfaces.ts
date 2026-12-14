@@ -174,7 +174,7 @@ export interface FormMeta {
   showPreviewUi, description,
   changeField, setReadonly,
   recordStore, getRecord,
-  activeTabUid,
+  activeTabUid, setActiveTabUid,
   openNextRecord, openPrevRecord,
 
 

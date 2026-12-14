@@ -23,7 +23,7 @@ export interface TableInputs {
 }
 
 export type TableSelectionMode = '' | 'single' | 'multiple' | undefined | null;
-export type TableViews = 'table' | 'list' | 'cards' | 'plain-table' | 'tree' | undefined | null;
+export type TableViews = 'table' | 'list' | 'cards' | 'plain-table' | 'tree' | 'tree-list' | undefined | null;
 
 export interface TablePermissions {
   canCreate?: boolean,
@@ -55,6 +55,7 @@ export interface TableUi {
   orderBy?: TableOrderBy,
   selectionMode?: TableSelectionMode,
   view?: string,
+  showTreeViewButton?: boolean,
 }
 
 export interface TableDescription {
@@ -84,6 +85,11 @@ export interface TableData {
   to?: number,
   total?: number,
   tree?: any,
+  treeMode?: 'lazy' | 'full',
+  treeParentId?: number,
+  treeParentColumn?: string,
+  treeSearch?: boolean,
+  treeDefaultExpandedLevels?: number,
 }
 
 export interface TableProps {
@@ -227,6 +233,9 @@ export interface TableMeta {
   tag, setTag,
   uid, setUid,
   view, setView,
+  treeExpandedNodeIds, setTreeExpandedNodeIds,
+  treeFullLoad, setTreeFullLoad,
+  loadTreeChildren, getTreeRows,
 
   reload, loadDescriptionAndData,
   openForm, closeForm,
