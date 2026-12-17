@@ -4,7 +4,7 @@ import React, { ChangeEvent, useState, useEffect } from 'react';
 
 import * as uuid from 'uuid';
 import { setUrlParam, deleteUrlParam } from "../../core/Helper";
-import ErrorBoundary from "../cc/ErrorBoundary";
+import ErrorBoundary from "./ErrorBoundary";
 import Modal from "./Modal";
 import Form from "./Form";
 import { type FormProps } from './FormInterfaces';
@@ -17,8 +17,8 @@ import { deepObjectMerge } from "../../core/Helper";
 import request from "../../core/Request";
 import { type TableData, type TableDescription, type TableEndpoint, type TableMeta, type TableOrderBy, type TableProps, type TableSelectionMode } from './TableInterfaces';
 import ModalHeader from '@hubleto/react-ui/components/fc/ModalComponents/Header';
-import TableExtendedImportCsvForm from '../cc/TableExtendedImportCsvForm';
-import TableExtendedColumnsCustomize from '../cc/TableExtendedColumnsCustomize';
+import TableImportCsvForm from './TableImportCsvForm';
+import TableColumnsCustomize from './TableColumnsCustomize';
 
 export const TableMetaContext = React.createContext<TableMeta>(null);
 
@@ -30,11 +30,7 @@ const Table = (props: TableProps) => {
   const refForm = React.createRef();
   const refFormModal = React.createRef();
   const refExportCsvModal = React.createRef();
-  const refImportCsvModal = React.createRef();
-  const refColumnConfigModal = React.createRef();
   const refExportCsvForm = React.createRef();
-  const refImportCsvForm = React.createRef();
-  const refColumnsConfigScreen = React.createRef();
 
   //////////////////////////////////
   // getDefault*()
@@ -2301,44 +2297,32 @@ const Table = (props: TableProps) => {
       : null}
       {showImportCsvScreen ?
         <Modal
-          //@ts-ignore
-          ref={refImportCsvModal}
-          form={refImportCsvForm}
           uid={uid + '_import_csv_modal'}
           isOpen={true}
           type='centered large'
+          title={T.translate('Import from CSV')}
           onClose={() => { setShowImportCsvScreen(false); }}
         >
-          <TableExtendedImportCsvForm
-            //@ts-ignore
-            ref={refImportCsvForm}
-            modal={refImportCsvModal}
-            model={model}
-            parentTable={myself}
-            onClose={() => { setShowImportCsvScreen(false); }}
-          ></TableExtendedImportCsvForm>
+          <ModalHeader></ModalHeader>
+          <TableImportCsvForm
+            table={myself}
+            endpointParams={getCsvImportEndpointParams()}
+          ></TableImportCsvForm>
         </Modal>
       : null}
       {showColumnConfigScreen ?
         <Modal
-          //@ts-ignore
-          ref={refColumnConfigModal}
-          form={refColumnsConfigScreen}
           uid={uid + '_columns_config_modal'}
           isOpen={true}
           type='right narrower'
           title={T.translate('Customize Columns')}
           onClose={() => { setShowColumnConfigScreen(false); }}
         >
-          <TableExtendedColumnsCustomize
-            //@ts-ignore
-            ref={refColumnsConfigScreen}
-            //@ts-ignore
-            parentTable={myself}
-            tableTag={tag}
-            tableModel={model}
+          <ModalHeader></ModalHeader>
+          <TableColumnsCustomize
+            table={myself}
             onClose={() => { setShowColumnConfigScreen(false) }}
-          ></TableExtendedColumnsCustomize>
+          ></TableColumnsCustomize>
         </Modal>
       : null}
     </>;

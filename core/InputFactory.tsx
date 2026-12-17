@@ -9,7 +9,7 @@ import InputBoolean from "../components/fc/Inputs/Boolean";
 import InputColor from "../components/fc/Inputs/Color";
 import InputFile from "../components/fc/Inputs/File";
 import InputImage from "../components/fc/Inputs/Image";
-import InputTags from "../components/cc/Inputs/Tags2";
+import InputTags from "../components/fc/Inputs/Tags";
 import InputDateTime from "../components/fc/Inputs/DateTime";
 import InputEnumValues from "../components/fc/Inputs/EnumValues";
 import InputCustomizer from './InputCustomizer';

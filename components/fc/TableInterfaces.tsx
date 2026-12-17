@@ -1,5 +1,5 @@
 import { type FormEndpoint, type FormProps } from "./FormInterfaces";
-import { type ModalProps } from "../cc/Modal";
+import { type ModalProps } from "./ModalInterfaces";
 import React from "react";
 
 export interface TableEndpoint {

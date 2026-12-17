@@ -1,13 +1,12 @@
 import React, { Component } from 'react';
 import request from '../../core/Request';
-import TableExtended, { type TableExtendedProps, type TableExtendedState } from './TableExtended';
 import TranslatedComponent from ".//TranslatedComponent";
 
 export interface TableExtendedColumnsCustomizeProps {
   tableModel: string,
   tableTag: string,
   onClose: any,
-  parentTable: TableExtended<TableExtendedProps,TableExtendedState>,
+  parentTable: { reload: () => void },
 }
 
 export interface TableExtendedColumnsCustomizeState {

@@ -2,7 +2,6 @@ import React, { useState, useEffect } from "react";
 import Modal from "../Modal";
 import Translator from "@hubleto/react-ui/core/Translator";
 import Input from "./Input";
-import HtmlFrame from "../../cc/HtmlFrame";
 import { FormMetaContext } from "../Form";
 import request from "@hubleto/react-ui/core/Request";
 import { type ModalMeta } from "../ModalInterfaces";
@@ -123,11 +122,11 @@ const PrintPreviewUi = React.memo((props: PrintPreviewUiProps) => {
         </div>
         <div className='w-full h-full card mt-2'>
           <div className="card-body" style={{height: "calc(100% - 5em)"}}>
-            <HtmlFrame
-              uid={form.uid + '_preview'}
+            <iframe
+              src="about:blank"
               className='w-full h-full'
-              iframeId={form.uid + '_preview'}
-              content={htmlPreview}
+              id={form.uid + '_preview'}
+              srcDoc={htmlPreview}
             />
           </div>
           {/* <div className='card-footer'>
