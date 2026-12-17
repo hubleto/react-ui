@@ -25,7 +25,6 @@ const OwnerManagerUi = (props: any) => {
             owner.nick ? owner.nick :
               (Array.from(owner.first_name ?? '')[0]).toString()
               + (Array.from(owner.last_name ?? '')[0]).toString()
-              + (owner.id == globalThis.hubleto.idUser ? ' (you) ' : '')
           }</span>
         </> : '-'}</span>
       </div>
@@ -41,7 +40,6 @@ const OwnerManagerUi = (props: any) => {
             manager.nick ? manager.nick :
               (Array.from(manager.first_name ?? '')[0]).toString()
               + (Array.from(manager.last_name ?? '')[0]).toString()
-              + (manager.id == globalThis.hubleto.idUser ? ' (you) ' : '')
           }</span>
         </> : '-'}</span>
       </div>
