@@ -664,7 +664,7 @@ const Form = (props: FormProps) => {
         customInputProps={{yesText: 'Closed', noText: 'Open', yesBtnClass: 'btn-danger', noBtnClass: 'btn-success'}}
         onChange={() => { saveRecord(); }}
       /> : null}
-      {inputs.id_workflow && inputs.id_workflow_step ? <div className='min-w-64'><WorkflowSelector /></div> : null}
+      {inputs.id_workflow && inputs.id_workflow_step ? <WorkflowSelector /> : null}
       {inputs.id_owner ? <Input field='id_owner' readonly={false} renderOnlyInputField userIcon='fas fa-user' /> : null}
       {inputs.id_manager ? <Input field='id_manager' readonly={false} renderOnlyInputField userIcon='fas fa-user-tie' /> : null}
       {inputs.id_company ? <Input field='id_company' readonly={false} renderOnlyInputField userIcon='fas fa-warehouse' /> : null}
