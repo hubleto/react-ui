@@ -78,7 +78,7 @@ export default class SharedWith extends LookupInput<SharedWithInputProps, Shared
               }
             </span> : null);
            })
-          : <span className="text">Shared with {Object.keys(valuesPerUser).length}</span>
+          : <span className="text">{this.translate('Shared with', 'Hubleto\\Erp\\Loader', 'Components\\Inputs\\SharedWith')} {Object.keys(valuesPerUser).length}</span>
         }
       </button>
       {this.state.showModal ?
@@ -120,7 +120,7 @@ export default class SharedWith extends LookupInput<SharedWithInputProps, Shared
                         this.setState({value: JSON.stringify(newValue)});
                       }}
                     >
-                      <span className='text text-nowrap'>Do not share</span>
+                      <span className='text text-nowrap'>{this.translate('Do not share', 'Hubleto\\Erp\\Loader', 'Components\\Inputs\\SharedWith')}</span>
                     </button>
                     <button
                       className={'btn ' + (value == 'read' ? 'btn-primary' : 'btn-transparent')}
@@ -170,7 +170,7 @@ export default class SharedWith extends LookupInput<SharedWithInputProps, Shared
               <span className='icon'><i className='fas fa-check'></i></span>
               <span className='text'>{this.translate('Share', 'Hubleto\\Erp\\Loader', 'Components\\Inputs\\SharedWith')}</span>
             </button>
-            <div className='badge badge-info'>Sharing overrides default ownership permissions.</div>
+            <div className='badge badge-info'>{this.translate('Sharing overrides default ownership permissions.', 'Hubleto\\Erp\\Loader', 'Components\\Inputs\\SharedWith')}</div>
           </div>
         </ModalSimple>
       : null}

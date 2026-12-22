@@ -385,7 +385,7 @@ export default class Form<P, S> extends TranslatedComponent<FormProps, FormState
         if (tabs && hasCustomColumns) {
           tabs.push({
             uid: '__custom_columns',
-            title: 'Custom',
+            title: this.translate('Custom', 'Hubleto\\Erp\\Loader', 'Components\\Form'),
             onRender: (form: any) => {
               // const inputs = form.state.description?.inputs;
               // return <>{Object.keys(inputs).map((inpName, index) => {
@@ -738,7 +738,7 @@ export default class Form<P, S> extends TranslatedComponent<FormProps, FormState
         return this.inputWrapper(elData.input);
       break;
       default:
-        return <>Unknown element renderer: {elRenderer}</>;
+        return <>{this.translate('Unknown element renderer', 'Hubleto\\Erp\\Loader', 'Components\\Form')}: {elRenderer}</>;
       break;
     }
   }
@@ -766,7 +766,7 @@ export default class Form<P, S> extends TranslatedComponent<FormProps, FormState
       } catch(ex) {
         console.error('Failed to render form from template.');
         console.error(this.state.description?.ui?.templateJson);
-        return <div>Failed to render form from template. Check console for more details.</div>;
+        return <div>{this.translate('Failed to render form from template. Check console for more details.', 'Hubleto\\Erp\\Loader', 'Components\\Form')}</div>;
       }
     } else {
       template = null;
@@ -1032,7 +1032,7 @@ export default class Form<P, S> extends TranslatedComponent<FormProps, FormState
             if (!e.isFromDropdownMenu) this.saveRecord({closeAfterSave: false});
           }}
           className={"btn " + (this.state.recordChanged ? (this.state.savedSuccessfully ? "btn-success" : "btn-add") : "btn-disabled")}
-          title="Save: Ctrl+S"
+          title={this.translate('Save', 'Hubleto\\Erp\\Loader', 'Components\\Form') + ': Ctrl+S'}
         >
           {this.state.updatingRecord
             ? <>
@@ -1062,7 +1062,7 @@ export default class Form<P, S> extends TranslatedComponent<FormProps, FormState
             <span className="icon">
               <i className={saveIcon}></i>
             </span>
-            <span className="text">{this.translate('Save and close')}</span>
+            <span className="text">{this.translate('Save and close', 'Hubleto\\Erp\\Loader', 'Components\\Form')}</span>
           </button>
         </> : null} */}
       </> : null}
@@ -1161,7 +1161,7 @@ export default class Form<P, S> extends TranslatedComponent<FormProps, FormState
       <button
         className="btn btn-transparent hidden md:block"
         type="button"
-        aria-label="Fullscreen"
+        aria-label={this.translate('Fullscreen', 'Hubleto\\Erp\\Loader', 'Components\\Form')}
         onClick={() => {
           this.setState({isFullscreen: !this.state.isFullscreen});
           this.props.modal.current.setState({isFullscreen: !this.props.modal.current.state.isFullscreen});
@@ -1180,7 +1180,7 @@ export default class Form<P, S> extends TranslatedComponent<FormProps, FormState
         className="btn btn-close"
         type="button"
         data-dismiss="modal"
-        aria-label="Close"
+        aria-label={this.translate('Close', 'Hubleto\\Erp\\Loader', 'Components\\Form')}
         onClick={() => {
           this.closeForm();
         }}
@@ -1252,7 +1252,7 @@ export default class Form<P, S> extends TranslatedComponent<FormProps, FormState
     if (this.state.recordDeleted) {
       return <>
         <div className="alert alert-danger m-1">
-          Record has been deleted.
+          {this.translate('Record has been deleted.', 'Hubleto\\Erp\\Loader', 'Components\\Form')}
         </div>
       </>
     }
@@ -1268,7 +1268,7 @@ export default class Form<P, S> extends TranslatedComponent<FormProps, FormState
     if (this.state.invalidRecordId) {
       return <>
         <div className="alert alert-danger m-1">
-          Unable to load record.
+          {this.translate('Unable to load record.', 'Hubleto\\Erp\\Loader', 'Components\\Form')}
         </div>
       </>
     }
@@ -1279,7 +1279,7 @@ export default class Form<P, S> extends TranslatedComponent<FormProps, FormState
   renderErrorAlert(message: string) {
     return <>
       <div className="alert alert-danger m-1">
-        {message ?? "An error occured while performing the last operation."}
+        {message ?? this.translate('An error occured while performing the last operation.', 'Hubleto\\Erp\\Loader', 'Components\\Form')}
       </div>
     </>;
   }
@@ -1294,7 +1294,7 @@ export default class Form<P, S> extends TranslatedComponent<FormProps, FormState
   render() {
     if (this.state.loadRecordError) {
       return <>
-        <div className="alert alert-danger m-4">Unable to load record. Check your permissions or contact administrator.</div>
+        <div className="alert alert-danger m-4">{this.translate('Unable to load record. Check your permissions or contact administrator.', 'Hubleto\\Erp\\Loader', 'Components\\Form')}</div>
         <div className="m-4"><code>{this.state.loadRecordError.message}</code></div>
       </>
     } else {
@@ -1363,7 +1363,7 @@ export default class Form<P, S> extends TranslatedComponent<FormProps, FormState
       } catch(e) {
         console.error('Failed to render form.');
         console.error(e);
-        return <div className="alert alert-danger">Failed to render form. Check console for error log.</div>
+        return <div className="alert alert-danger">{this.translate('Failed to render form. Check console for error log.', 'Hubleto\\Erp\\Loader', 'Components\\Form')}</div>
       }
     }
   }

@@ -46,7 +46,7 @@ export default class Breadcrumbs extends Component<BreadcrumbsProps> {
         </li>
       ));
     } else {
-      html = <p>No breadcrubms to show.</p>;
+      html = <p>{globalThis.hubleto.translate('No breadcrumbs to show.', 'Hubleto\\Erp\\Loader', 'Components\\Breadcrumbs')}</p>;
     }
 
     return (

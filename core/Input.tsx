@@ -254,7 +254,7 @@ export class Input<P, S> extends TranslatedComponent<InputProps, InputState> {
   }
 
   renderLoadingInfo() {
-    return <div className="badge badge-warning">[loading]</div>;
+    return <div className="badge badge-warning">[{this.translate('loading', 'Hubleto\\Erp\\Loader', 'Components\\Input')}]</div>;
   }
 
   renderInputElement() {
@@ -342,10 +342,10 @@ export class Input<P, S> extends TranslatedComponent<InputProps, InputState> {
         </div></div>
       );
     } catch(e) {
-      const errMsg = 'Failed to render input for ' + (this.props.description?.title ?? this.props.inputName) + '.';
+      const errMsg = this.translate('Failed to render input for {{ input }}.', 'Hubleto\\Erp\\Loader', 'Components\\Input', { input: this.props.description?.title ?? this.props.inputName });
       console.error(errMsg);
       console.error(e);
-      return <div className="alert alert-danger">{errMsg} Check console for error log.</div>
+      return <div className="alert alert-danger">{errMsg} {this.translate('Check console for error log.', 'Hubleto\\Erp\\Loader', 'Components\\Input')}</div>
     }
   }
 }

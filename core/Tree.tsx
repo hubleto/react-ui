@@ -428,13 +428,13 @@ export default class Tree<P, S> extends TranslatedComponent<TreeProps, TreeState
         return <ProgressBar mode="indeterminate" style={{ height: '8px' }}></ProgressBar>;
       }
 
-      const fallback: any = <div className="alert alert-danger">Failed to render table. Check console for error log.</div>
+      const fallback: any = <div className="alert alert-danger">{this.translate('Failed to render table. Check console for error log.', 'Hubleto\\Erp\\Loader', 'Components\\Table')}</div>
 
       return <ErrorBoundary fallback={fallback}>{this.renderContent()}</ErrorBoundary>;
     } catch(e) {
       console.error('Failed to render table.');
       console.error(e);
-      return <div className="alert alert-danger">Failed to render table. Check console for error log.</div>
+      return <div className="alert alert-danger">{this.translate('Failed to render table. Check console for error log.', 'Hubleto\\Erp\\Loader', 'Components\\Table')}</div>
     }
   }
 

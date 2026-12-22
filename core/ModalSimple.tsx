@@ -26,7 +26,7 @@ export default class ModalSimple extends Modal {
                     className="btn btn-close"
                     type="button"
                     data-dismiss="modal"
-                    aria-label="Close"
+                    aria-label={globalThis.hubleto.translate('Close', 'Hubleto\\Erp\\Loader', 'Components\\ModalSimple')}
                     onClick={() => {
                       this.close();
                     }}

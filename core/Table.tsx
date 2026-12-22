@@ -1536,7 +1536,7 @@ export default class Table<P, S> extends TranslatedComponent<TableProps, TableSt
         </>) : null}
         body={(data: any, options: any) => {
           if (data._PERMISSIONS && !data._PERMISSIONS[1]) { // can not read
-            return <div className='text-nowrap'>Hidden record</div>;
+            return <div className='text-nowrap'>{this.translate('Hidden record', 'Hubleto\\Erp\\Loader', 'Components\\Table')}</div>;
           } else {
             const cellText = data['_LOOKUP[' + columnName + ']'] ?? (data[columnName] ?? '');
             const cellDetailUrl = data['_LOOKUP_DETAIL_URL[' + columnName + ']'] ?? '';
@@ -1725,13 +1725,13 @@ export default class Table<P, S> extends TranslatedComponent<TableProps, TableSt
         return <ProgressBar mode="indeterminate" style={{ height: '8px' }}></ProgressBar>;
       }
 
-      const fallback: any = <div className="alert alert-danger">Failed to render table. Check console for error log.</div>
+      const fallback: any = <div className="alert alert-danger">{this.translate('Failed to render table. Check console for error log.', 'Hubleto\\Erp\\Loader', 'Components\\Table')}</div>
 
       return <ErrorBoundary fallback={fallback}>{this.renderContent()}</ErrorBoundary>;
     } catch(e) {
       console.error('Failed to render table.');
       console.error(e);
-      return <div className="alert alert-danger">Failed to render table. Check console for error log.</div>
+      return <div className="alert alert-danger">{this.translate('Failed to render table. Check console for error log.', 'Hubleto\\Erp\\Loader', 'Components\\Table')}</div>
     }
   }
 

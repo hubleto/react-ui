@@ -34,7 +34,7 @@ export default class TableExtendedImportCsvForm<P, S> extends Form<TableExtended
 
   renderTitle(): JSX.Element {
     return <>
-      <h2>{this.translate('Import to CSV')}</h2>
+      <h2>{this.translate('Import to CSV', 'Hubleto\\Erp\\Loader', 'Components\\TableExtendedImportCsvForm')}</h2>
       <small>{this.props.model}</small>
     </>;
   }
@@ -60,16 +60,16 @@ export default class TableExtendedImportCsvForm<P, S> extends Form<TableExtended
 
     if (this.props.parentTable.props.parentForm && !csvImportEndpointParams) {
       return <div className='alert alert-danger'>
-        This table does not support CSV import in nested forms.
+        {this.translate('This table does not support CSV import in nested forms.', 'Hubleto\\Erp\\Loader', 'Components\\TableExtendedImportCsvForm')}
       </div>;
     } else {
       return <div className="p-2">
         <div className="alert alert-info">
-          How to import:
+          {this.translate('How to import:', 'Hubleto\\Erp\\Loader', 'Components\\TableExtendedImportCsvForm')}
           <ul>
-            <li className="ml-2">• Prepare your CSV file. Read <a href="" target="_blank" className="btn btn-transparent">{this.translate('this guide')}</a> to learn how the CSV file shall be structured.</li>
-            <li className="ml-2">• Upload the CSV file.</li>
-            <li className="ml-2">• Start the import by clicking on "Import from CSV" button.</li>
+            <li className="ml-2">• {this.translate('Prepare your CSV file. Read', 'Hubleto\\Erp\\Loader', 'Components\\TableExtendedImportCsvForm')} <a href="" target="_blank" className="btn btn-transparent">{this.translate('this guide', 'Hubleto\\Erp\\Loader', 'Components\\TableExtendedImportCsvForm')}</a> {this.translate('to learn how the CSV file shall be structured.', 'Hubleto\\Erp\\Loader', 'Components\\TableExtendedImportCsvForm')}</li>
+            <li className="ml-2">• {this.translate('Upload the CSV file.', 'Hubleto\\Erp\\Loader', 'Components\\TableExtendedImportCsvForm')}</li>
+            <li className="ml-2">• {this.translate('Start the import by clicking on "Import from CSV" button.', 'Hubleto\\Erp\\Loader', 'Components\\TableExtendedImportCsvForm')}</li>
           </ul>
         </div>
         <div style={{zoom: 2}}>
@@ -91,14 +91,14 @@ export default class TableExtendedImportCsvForm<P, S> extends Form<TableExtended
                 }
               );
             }}
-            uploadButtonText='Select CSV file'
+            uploadButtonText={this.translate('Select CSV file', 'Hubleto\\Erp\\Loader', 'Components\\TableExtendedImportCsvForm')}
             acceptType={['csv']}
           />
         </div>
 
         {this.state.testResult && this.state.testResult.foundRecords ? <>
           <div className='mt-2'>
-            <div>{this.translate('Found following records')}</div>
+            <div>{this.translate('Found following records', 'Hubleto\\Erp\\Loader', 'Components\\TableExtendedImportCsvForm')}</div>
             <table className='table-default dense'>
               <thead>
                 <tr>
@@ -117,7 +117,7 @@ export default class TableExtendedImportCsvForm<P, S> extends Form<TableExtended
                 })}
               </tbody>
             </table>
-            <div>CSV file size: {Math.round(this.state.csvData.length * 100 / 1024) / 100} kB</div>
+            <div>{this.translate('CSV file size', 'Hubleto\\Erp\\Loader', 'Components\\TableExtendedImportCsvForm')}: {Math.round(this.state.csvData.length * 100 / 1024) / 100} kB</div>
             <div className='mt-2'>
               <button
                 className="btn btn-large mt-2"
@@ -141,16 +141,16 @@ export default class TableExtendedImportCsvForm<P, S> extends Form<TableExtended
                 }}
               >
                 <span className="icon"><i className="fas fa-download"></i></span>
-                <span className="text">Run the import !</span>
+                <span className="text">{this.translate('Run the import !', 'Hubleto\\Erp\\Loader', 'Components\\TableExtendedImportCsvForm')}</span>
               </button>
             </div>
           </div>
         </> : null}
 
         {this.state.importResult ? <div className='mt-2'>
-          <div className='alert alert-success'>Imported {this.state.importResult.importedRecords} records.</div>
+          <div className='alert alert-success'>{this.translate('Imported {{ count }} records.', 'Hubleto\\Erp\\Loader', 'Components\\TableExtendedImportCsvForm', { count: this.state.importResult.importedRecords })}</div>
           {this.state.importResult.failedImports && this.state.importResult.failedImports.length > 0 ? <div className='alert alert-danger mt-2'>
-            <b>Ooops. There were some errors during import.</b><br/>
+            <b>{this.translate('Ooops. There were some errors during import.', 'Hubleto\\Erp\\Loader', 'Components\\TableExtendedImportCsvForm')}</b><br/>
             <br/>
             <pre className='text-xs overflow-x-auto'>{JSON.stringify(this.state.importResult.failedImports, null, 2)}</pre>
           </div> : null}

@@ -21,7 +21,7 @@ export function InputFactory(inputProps: any): JSX.Element {
   let description: any = inputProps.description;
 
   if (!description) {
-    return <div className="alert alert-warning">No description for input [{inputProps.inputName}]. Check console for error log.</div>
+    return <div className="alert alert-warning">{globalThis.hubleto.translate('No description for input [{{ input }}]. Check console for error log.', 'Hubleto\\Erp\\Loader', 'Components\\InputFactory', { input: inputProps.inputName })}</div>
   }
 
   try {
@@ -49,7 +49,7 @@ export function InputFactory(inputProps: any): JSX.Element {
       }
     }
   } catch (e) {
-    inputToRender = <div className="alert alert-danger">Failed to initialize input [{inputProps.inputName}]. Check console for error log.</div>
+    inputToRender = <div className="alert alert-danger">{globalThis.hubleto.translate('Failed to initialize input [{{ input }}]. Check console for error log.', 'Hubleto\\Erp\\Loader', 'Components\\InputFactory', { input: inputProps.inputName })}</div>
     console.error('Failed to initialize input for ' + inputProps.inputName);
     console.error(e);
   }

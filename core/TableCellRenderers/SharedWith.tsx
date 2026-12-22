@@ -20,7 +20,7 @@ export default class SharedWithTableCellRenderer extends TableCellRenderer<Table
 
       let userCount = Object.keys(valuesPerUser).length;
 
-      if (userCount > 0) return <><i className='fas fa-share-nodes pr-2'></i> {userCount} user(s)</>;
+      if (userCount > 0) return <><i className='fas fa-share-nodes pr-2'></i> {userCount} {globalThis.hubleto.translate('user(s)', 'Hubleto\\Erp\\Loader', 'Components\\TableCellRenderers\\SharedWith')}</>;
       else return null;
     } else {
       return null;

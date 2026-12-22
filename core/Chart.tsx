@@ -148,21 +148,21 @@ export default class HubletoChart<P, S> extends Component<HubletoChartProps,Hubl
             datasets: [
               {
                 type: 'bar',
-                label: 'Goals',
+                label: globalThis.hubleto.translate('Goals', 'Hubleto\\Erp\\Loader', 'Components\\Chart'),
                 backgroundColor: "#ffb12b",
                 borderColor: "#a87316",
                 data: this.props.data ? [...this.props.data.goals] : [],
               },
               {
                 type: 'bar',
-                label: 'Won Deals',
+                label: globalThis.hubleto.translate('Won Deals', 'Hubleto\\Erp\\Loader', 'Components\\Chart'),
                 backgroundColor: "#66c24f",
                 data: this.props.data ? [...this.props.data.won] : [],
                 stack: "stack"
               },
               {
                 type: 'bar',
-                label: 'Pending Deals',
+                label: globalThis.hubleto.translate('Pending Deals', 'Hubleto\\Erp\\Loader', 'Components\\Chart'),
                 backgroundColor: "#cfcecc",
                 data: this.props.data ? [...this.props.data.pending] : [],
                 stack: "stack"

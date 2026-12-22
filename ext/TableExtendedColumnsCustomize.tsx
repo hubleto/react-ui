@@ -111,7 +111,7 @@ export default class TableExtendedColumnsCustomize<P, S> extends TranslatedCompo
   };
 
   renderTitle(): JSX.Element {
-    return <>Customize Columns</>;
+    return <>{this.translate('Customize Columns', 'Hubleto\\Erp\\Loader', 'Components\\TableExtendedColumnsCustomize')}</>;
   }
 
   render(): JSX.Element {
@@ -133,7 +133,7 @@ export default class TableExtendedColumnsCustomize<P, S> extends TranslatedCompo
             <button
               className="btn btn-close"
               type="button"
-              aria-label="Close"
+              aria-label={this.translate('Close', 'Hubleto\\Erp\\Loader', 'Components\\TableExtendedColumnsCustomize')}
               onClick={this.props.onClose}
             >
               <span className="icon">

@@ -30,7 +30,7 @@ export default class TableExtendedExportCsvForm<P, S> extends Form<TableExtended
 
   renderTitle(): JSX.Element {
     return <>
-      <h2>{this.translate('Export to CSV')}</h2>
+      <h2>{this.translate('Export to CSV', 'Hubleto\\Erp\\Loader', 'Components\\TableExtendedExportCsvForm')}</h2>
       <small>{this.props.model}</small>
     </>;
   }
@@ -62,12 +62,12 @@ export default class TableExtendedExportCsvForm<P, S> extends Form<TableExtended
     const qs = require('qs');
     return <div className="p-2">
       <div className="alert alert-info">
-        A CSV file with the following columns and {this.props.parentTable.state?.data?.total} items will be generated
+        {this.translate('A CSV file with the following columns and {{ count }} items will be generated', 'Hubleto\\Erp\\Loader', 'Components\\TableExtendedExportCsvForm', { count: this.props.parentTable.state?.data?.total })}
       </div>
       <table className="table-default dense mt-2">
         <thead>
-          <th>{this.translate('Column')}</th>
-          <th>{this.translate('Type')}</th>
+          <th>{this.translate('Column', 'Hubleto\\Erp\\Loader', 'Components\\TableExtendedExportCsvForm')}</th>
+          <th>{this.translate('Type', 'Hubleto\\Erp\\Loader', 'Components\\TableExtendedExportCsvForm')}</th>
         </thead>
         <tbody>
           {Object.keys(this.props.parentTable.state.description.columns).map((columnName) => {
@@ -82,7 +82,7 @@ export default class TableExtendedExportCsvForm<P, S> extends Form<TableExtended
       {this.inputWrapper('separator', {
         value: this.state.separator,
         description: {
-          title: this.translate("Separator"),
+          title: this.translate("Separator", 'Hubleto\\Erp\\Loader', 'Components\\TableExtendedExportCsvForm'),
         },
         isInlineEditing: true,
         onChange: (input: any, value: string) => {
@@ -95,7 +95,7 @@ export default class TableExtendedExportCsvForm<P, S> extends Form<TableExtended
         target="_blank"
       >
         <span className="icon"><i className="fas fa-download"></i></span>
-        <span className="text">{this.translate('Export to CSV')}</span>
+        <span className="text">{this.translate('Export to CSV', 'Hubleto\\Erp\\Loader', 'Components\\TableExtendedExportCsvForm')}</span>
       </a>
     </div>;
   }

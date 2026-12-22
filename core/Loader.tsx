@@ -169,7 +169,7 @@ export class HubletoReactUi {
     return <>
       <pre className='text-red-800 text-base'>{message}</pre>
       <div className='text-xs mt-4 text-gray-400'>
-        {code == 0 ? null : <div>Error #{code}</div>}
+        {code == 0 ? null : <div>{this.translate('Error', 'Hubleto\\Erp\\Loader', 'HubletoReactUi')} #{code}</div>}
         <div>{details}</div>
       </div>
     </>;
@@ -197,7 +197,7 @@ export class HubletoReactUi {
     let defaultProps: any = {
       headerClassName: 'dialog-danger-header',
       contentClassName: 'dialog-danger-content',
-      header: "🥴 Ooops",
+      header: "🥴 " + this.translate('Ooops', 'Hubleto\\Erp\\Loader', 'HubletoReactUi'),
       footer: <div className={"flex w-full justify-start"}>
         <button
           className="btn btn-transparent"

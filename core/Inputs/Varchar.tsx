@@ -136,7 +136,7 @@ export default class Varchar<P, S> extends Input<InputProps, VarcharInputState> 
             </div>
           :
             <button className="mt-1 btn btn-transparent" onClick={() => { this.setState({showPredefinedValues: true}); }}>
-              <span className="text">Choose from predefined options...</span>
+              <span className="text">{this.translate('Choose from predefined options...', 'Hubleto\\Erp\\Loader', 'Components\\Inputs\\Varchar')}</span>
             </button>
         : null}
       </div>;

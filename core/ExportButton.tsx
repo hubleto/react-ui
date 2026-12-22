@@ -68,7 +68,7 @@ export default class ExportButton extends Component<ExportButtonProps> {
 
     const imgElement = document.getElementById(this.props.exportElementId);
     if (!imgElement) {
-      alert("Error");
+      alert(globalThis.hubleto.translate('Error', 'Hubleto\\Erp\\Loader', 'Components\\ExportButton'));
       return;
     }
 
@@ -76,7 +76,7 @@ export default class ExportButton extends Component<ExportButtonProps> {
       $(imgElement).addClass('export-img');
       let infoNotification: NotyfNotification = Notification.custom({
         type: "info",
-        message: "Exporting file",
+        message: globalThis.hubleto.translate('Exporting file', 'Hubleto\\Erp\\Loader', 'Components\\ExportButton'),
         duration: 0
       } as NotificationOptions);
 
@@ -130,7 +130,7 @@ export default class ExportButton extends Component<ExportButtonProps> {
         >
           <div className='alert alert-success' role='alert'>
             <i className='fas fa-check mr-4 align-self-center'></i>
-            Exportujem rozpis do obrázku<br/>
+            {globalThis.hubleto.translate('Exporting to image', 'Hubleto\\Erp\\Loader', 'Components\\ExportButton')}<br/>
           </div>
         </div>
         <button

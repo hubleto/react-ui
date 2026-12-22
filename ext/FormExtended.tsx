@@ -253,7 +253,7 @@ export default class FormExtended<P, S> extends Form<FormExtendedProps,FormExten
           <div className='badge flex gap-2'>
             <div><i className='fas fa-link'></i></div>
             {/* <div>{this.props.junctionModel.substring(this.props.junctionModel.lastIndexOf('/') + 1)}</div> */}
-            <div>{this.props.junctionTitle}</div>
+            <div>{this.translate(this.props.junctionTitle ?? '', 'Hubleto\\Erp\\Loader', 'Components\\FormExtended')}</div>
             <div>#{this.props.junctionSourceRecordId}<br/></div>
           </div>
         : null}
@@ -302,7 +302,7 @@ export default class FormExtended<P, S> extends Form<FormExtendedProps,FormExten
               owner.nick ? owner.nick :
                 (Array.from(owner.first_name ?? '')[0]).toString()
                 + (Array.from(owner.last_name ?? '')[0]).toString()
-                + (owner.id == globalThis.hubleto.idUser ? ' (you) ' : '')
+                + (owner.id == globalThis.hubleto.idUser ? ' (' + this.translate('you', 'Hubleto\\Erp\\Loader', 'Components\\FormExtended') + ') ' : '')
             }</span>
           </> : '-'}</span>
         </div>
@@ -319,7 +319,7 @@ export default class FormExtended<P, S> extends Form<FormExtendedProps,FormExten
               manager.nick ? manager.nick :
                 (Array.from(manager.first_name ?? '')[0]).toString()
                 + (Array.from(manager.last_name ?? '')[0]).toString()
-                + (manager.id == globalThis.hubleto.idUser ? ' (you) ' : '')
+                + (manager.id == globalThis.hubleto.idUser ? ' (' + this.translate('you', 'Hubleto\\Erp\\Loader', 'Components\\FormExtended') + ') ' : '')
             }</span>
           </> : '-'}</span>
         </div>
@@ -415,7 +415,7 @@ export default class FormExtended<P, S> extends Form<FormExtendedProps,FormExten
         now = moment(key);
 
         return <>
-          {days <= 0 ? null : <div className='badge text-xs'>{days} day(s)</div>}
+          {days <= 0 ? null : <div className='badge text-xs'>{days} {this.translate('day(s)', 'Hubleto\\Erp\\Loader', 'Components\\FormExtended')}</div>}
           <div
             className='
               flex items-center p-2 border-l border-l-4 overflow-hidden hover:shadow-sm
@@ -548,7 +548,7 @@ export default class FormExtended<P, S> extends Form<FormExtendedProps,FormExten
                     }}
                   >
                     <span className='icon'><i className='fas fa-file-pdf'></i></span>
-                    <span className='text'>{this.translate('Generate PDF')}</span>
+                    <span className='text'>{this.translate('Generate PDF', 'Hubleto\\Erp\\Loader', 'Components\\FormExtended')}</span>
                   </button>
                   <button
                     className='btn btn-add-outline btn-large'
@@ -565,7 +565,7 @@ export default class FormExtended<P, S> extends Form<FormExtendedProps,FormExten
                     }}
                   >
                     <span className='icon'><i className='fas fa-print'></i></span>
-                    <span className='text'>{this.translate('Print')}</span>
+                    <span className='text'>{this.translate('Print', 'Hubleto\\Erp\\Loader', 'Components\\FormExtended')}</span>
                   </button>
                 </div>
               </div>
@@ -591,7 +591,7 @@ export default class FormExtended<P, S> extends Form<FormExtendedProps,FormExten
                     onClick={() => {
                       this.showPreviewVars();
                     }}
-                  >{this.translate('Show variables available in template')}</a>
+                  >{this.translate('Show variables available in template', 'Hubleto\\Erp\\Loader', 'Components\\FormExtended')}</a>
                 </div>
               </div>
             </div>

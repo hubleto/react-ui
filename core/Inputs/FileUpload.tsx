@@ -94,13 +94,14 @@ export default class FileUpload extends Input<FileUploadInputProps, FileUploadIn
 
   onDelete(fileFullPath: string) {
     Swal.fire({
-      title: 'Are you sure?',
-      text: "You won't be able to revert this!",
+      title: this.translate('Are you sure?', 'Hubleto\\Erp\\Loader', 'Components\\Inputs\\FileUpload'),
+      text: this.translate("You won't be able to revert this!", 'Hubleto\\Erp\\Loader', 'Components\\Inputs\\FileUpload'),
       icon: 'warning',
       showCancelButton: true,
       confirmButtonColor: '#3085d6',
       cancelButtonColor: '#d33',
-      confirmButtonText: 'Yes, delete it!'
+      confirmButtonText: this.translate('Yes, delete it!', 'Hubleto\\Erp\\Loader', 'Components\\Inputs\\FileUpload'),
+      cancelButtonText: this.translate('Cancel', 'Hubleto\\Erp\\Loader', 'Components\\Inputs\\FileUpload'),
     }).then((result) => {
       if (result.isConfirmed) {
         request.delete(
@@ -109,7 +110,7 @@ export default class FileUpload extends Input<FileUploadInputProps, FileUploadIn
             fileFullPath: fileFullPath
           },
           () => {
-            Notification.success("File deleted");
+            Notification.success(this.translate('File deleted', 'Hubleto\\Erp\\Loader', 'Components\\Inputs\\FileUpload'));
             this.deleteFileFromFiles(fileFullPath);
           }
         );
@@ -236,7 +237,7 @@ export default class FileUpload extends Input<FileUploadInputProps, FileUploadIn
             onError={(event: FileUploadErrorEvent) => this.onError(event)}
             accept={this.props.accept}
             maxFileSize={1000000}
-            emptyTemplate={<p className="m-0">Drag and drop files to here to upload.</p>} />
+            emptyTemplate={<p className="m-0">{this.translate('Drag and drop files to here to upload.', 'Hubleto\\Erp\\Loader', 'Components\\Inputs\\FileUpload')}</p>} />
         </div>
       </div>
     );

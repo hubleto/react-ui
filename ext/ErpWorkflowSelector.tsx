@@ -24,7 +24,7 @@ export default class ErpWorkflowSelector<P, S> extends TranslatedComponent<ErpWo
   props: ErpWorkflowSelectorProps;
   state: ErpWorkflowSelectorState;
 
-  translationContext: string = 'Hubleto\\App\\Community\\Workflow\\Loader\\Loader';
+  translationContext: string = 'Hubleto\\Erp\\Loader';
   translationContextInner: string = 'Components\\ErpWorkflowSelector';
 
   constructor(props: ErpWorkflowSelectorProps) {

@@ -127,7 +127,7 @@ export default class Tags extends Input<TagsInputProps, TagsInputState> {
         __IS_AJAX__: '1',
       },
       () => {
-        Notification.success("Tag pridaný");
+        Notification.success(this.translate('Tag added', 'Hubleto\\Erp\\Loader', 'Components\\Inputs\\Tags'));
         this.loadData();
       }
     );
@@ -136,12 +136,12 @@ export default class Tags extends Input<TagsInputProps, TagsInputState> {
   onTagDelete(tagIndex: number) {
     // @ts-ignore
     Swal.fire({
-      title: 'Ste si istý?',
-      html: 'Ste si istý, že chcete vymazať tento tag?',
+      title: this.translate('Are you sure?', 'Hubleto\\Erp\\Loader', 'Components\\Inputs\\Tags'),
+      html: this.translate('Are you sure you want to delete this tag?', 'Hubleto\\Erp\\Loader', 'Components\\Inputs\\Tags'),
       icon: 'question',
       showCancelButton: true,
-      cancelButtonText: 'Nie',
-      confirmButtonText: 'Áno',
+      cancelButtonText: this.translate('No', 'Hubleto\\Erp\\Loader', 'Components\\Inputs\\Tags'),
+      confirmButtonText: this.translate('Yes', 'Hubleto\\Erp\\Loader', 'Components\\Inputs\\Tags'),
       confirmButtonColor: '#dc4c64',
       reverseButtons: false,
     } as SweetAlertOptions).then((result) => {
@@ -156,7 +156,7 @@ export default class Tags extends Input<TagsInputProps, TagsInputState> {
             id: id
           },
           () => {
-            Notification.success("Tag zmazaný");
+            Notification.success(this.translate('Tag deleted', 'Hubleto\\Erp\\Loader', 'Components\\Inputs\\Tags'));
             this.loadData();
           }
         );
