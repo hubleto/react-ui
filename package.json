@@ -86,6 +86,7 @@
     "sass": "^1.0",
     "sass-loader": "^16.0",
     "slate": "^0.118.1",
+    "slate-dom": "~0.119.0",
     "slate-history": "^0.113.1",
     "slate-react": "^0.117.4",
     "style-loader": "^4.0",
