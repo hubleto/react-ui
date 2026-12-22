@@ -48,7 +48,14 @@ export default class FormExtended<P, S> extends Form<FormExtendedProps,FormExten
   getParentApp(): App
   {
     if (typeof this.parentApp == 'string') return globalThis.hubleto.getApp(this.parentApp);
-    else return this.parentApp;
+    if (this.parentApp) return this.parentApp;
+
+    // a generic form (without own component) belongs to the app of its model,
+    // e.g. Hubleto/App/Community/Suppliers/Models/Supplier => Hubleto/App/Community/Suppliers,
+    // so the custom tabs registered by other apps are shown also there
+    const model = String(this.props?.model ?? '').replace(/\\/g, '/').replace(/^\/+/, '');
+    const modelsPos = model.indexOf('/Models/');
+    return modelsPos > 0 ? globalThis.hubleto.getApp(model.substring(0, modelsPos)) : null;
   }
 
   getTabsLeft() {
@@ -71,9 +78,17 @@ export default class FormExtended<P, S> extends Form<FormExtendedProps,FormExten
   }
 
   getTabs() {
+    const tabsLeft: Array<any> = [...this.getTabsLeft()];
+    const customTabs: Array<any> = this.getCustomTabs();
+
+    // custom tabs need the tab with the form itself, otherwise the user cannot return to it
+    if (customTabs.length > 0 && !tabsLeft.some((tab: any) => tab.uid == 'default')) {
+      tabsLeft.unshift({ uid: 'default', title: <b>{this.translate('General', 'Hubleto\\Erp\\Loader', 'Components\\FormExtended')}</b> });
+    }
+
     return [
-      ...this.getTabsLeft(),
-      ...this.getCustomTabs(),
+      ...tabsLeft,
+      ...customTabs,
       ...this.getTabsRight(),
     ];
   }

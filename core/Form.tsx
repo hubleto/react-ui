@@ -640,7 +640,7 @@ export default class Form<P, S> extends TranslatedComponent<FormProps, FormState
       Object.keys(this.state.description.inputs).map((inputName) => {
         const inputDesc: any = this.state.description?.inputs ? this.state.description?.inputs[inputName] : null;
         if (inputDesc?.isCustom) {
-          customInputs.push(this.inputWrapper(inputName));
+          customInputs.push(<React.Fragment key={'custom-' + inputName}>{this.inputWrapper(inputName)}</React.Fragment>);
         }
       });
     }
