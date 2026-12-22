@@ -977,7 +977,7 @@ export default class Table<P, S> extends TranslatedComponent<TableProps, TableSt
             });
           },
           (err: any) => {
-            const message = err?.data?.message;
+            const message = err?.data?.message ?? err?.message;
             if (message) globalThis.hubleto.showDialogWarning(message);
             let data = this.state.data;
             if (data && data.records[indexRecordToDelete]) delete data.records[indexRecordToDelete]._toBeDeleted_;

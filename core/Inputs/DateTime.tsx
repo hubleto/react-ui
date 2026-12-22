@@ -5,8 +5,19 @@ import Flatpickr from "react-flatpickr";
 import moment, { Moment } from "moment";
 import * as uuid from 'uuid';
 
+/**
+ * True for values which do not represent a date: empty, zero date (0000-00-00) or unparsable.
+ * Such values must be shown as empty, not as 01.01.1970.
+ */
+export const isEmptyDate = (dateString: any): boolean => {
+  if (dateString === null || dateString === undefined) return true;
+  const str = String(dateString).trim();
+  if (str === '' || str.startsWith('0000-00-00')) return true;
+  return isNaN(new Date(str).getTime());
+}
+
 export const dateToEUFormat = (dateString: string): string => {
-  if (!dateString || dateString.length != 10) {
+  if (isEmptyDate(dateString) || dateString.length != 10) {
     return '';
   } else {
     let d = new Date(dateString);
@@ -19,6 +30,8 @@ export const dateToEUFormat = (dateString: string): string => {
 }
 
 export const datetimeToEUFormat = (dateString: string): string => {
+  if (isEmptyDate(dateString)) return '';
+
   let d = new Date(dateString);
 
   return ('0' + d.getDate()).slice(-2) + "."
@@ -147,7 +160,7 @@ export default class DateTime extends Input<DateTimeInputProps, InputState> {
     let value = this.state.value;
     let valueFormatted = this.state.value;
 
-    if (value) {
+    if (value && !(this.props.type != 'time' && isEmptyDate(value))) {
       switch (this.props.type) {
         case 'datetime':
           valueFormatted = moment(value).format('DD.MM.YYYY H:mm:s');

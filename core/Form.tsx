@@ -568,7 +568,7 @@ export default class Form<P, S> extends TranslatedComponent<FormProps, FormState
       },
       (err: any) => {
         this.setState({deletingRecord: false});
-        const message = err?.data?.message;
+        const message = err?.data?.message ?? err?.message;
         if (message) globalThis.hubleto.showDialogWarning(message);
       }
     );
