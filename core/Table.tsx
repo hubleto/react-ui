@@ -883,7 +883,7 @@ export default class Table<P, S> extends TranslatedComponent<TableProps, TableSt
         {left.length == 0 ? null :
           <div className="table-header-left">
             {left.map((item: any, index: any) => {
-              return item;
+              return <React.Fragment key={'header-left-' + index}>{item}</React.Fragment>;
             })}
           </div>
         }
@@ -1218,8 +1218,8 @@ export default class Table<P, S> extends TranslatedComponent<TableProps, TableSt
           break;
           case 'tags':
             cellValueElement = <>
-              {cellContent.map((item: any) => {
-                if (!column.dataKey) return <></>;
+              {cellContent.map((item: any, index: number) => {
+                if (!column.dataKey) return <React.Fragment key={index}></React.Fragment>;
                 return <span className="badge badge-info mx-1" key={item.id}>{item[column.dataKey]}</span>;
               })}
             </>
@@ -1301,6 +1301,8 @@ export default class Table<P, S> extends TranslatedComponent<TableProps, TableSt
     return data._toBeDeleted_
       ? <button
       className="btn btn-small btn-cancel"
+      title={this.translate('Cancel', 'Hubleto\\Erp\\Loader', 'Components\\Table')}
+      aria-label={this.translate('Cancel', 'Hubleto\\Erp\\Loader', 'Components\\Table')}
       onClick={(e) => {
         e.preventDefault();
         delete this.findRecordById(data.id)._toBeDeleted_;
@@ -1316,6 +1318,7 @@ export default class Table<P, S> extends TranslatedComponent<TableProps, TableSt
     : <button
       className="btn btn-small btn-danger"
       title={this.translate('Delete', 'Hubleto\\Erp\\Loader', 'Components\\Table')}
+      aria-label={this.translate('Delete', 'Hubleto\\Erp\\Loader', 'Components\\Table')}
       onClick={(e) => {
         e.preventDefault();
 
@@ -1354,7 +1357,7 @@ export default class Table<P, S> extends TranslatedComponent<TableProps, TableSt
 
     if (moreActions.length == 0) return null;
     else if (moreActions.length == 1) return moreActions[0];
-    else return <div className='flex gap-2'>{moreActions.map((item, key) => item)}</div>;
+    else return <div className='flex gap-2'>{moreActions.map((item, key) => <React.Fragment key={'action-' + key}>{item}</React.Fragment>)}</div>;
   }
 
   applyColumnSearch(columnSearch: any) {
@@ -1422,7 +1425,7 @@ export default class Table<P, S> extends TranslatedComponent<TableProps, TableSt
     const selectionMode = this.getSelectionMode();
 
     if (selectionMode) {
-      columns.push(<Column selectionMode={selectionMode}></Column>);
+      columns.push(<Column key='__selection' selectionMode={selectionMode}></Column>);
     }
 
     Object.keys(this.state.description?.columns ?? {}).map((columnName: string) => {
@@ -1653,7 +1656,7 @@ export default class Table<P, S> extends TranslatedComponent<TableProps, TableSt
           <tr>
             {Object.keys(columns).map((colName, columnIndex) => {
               const column = this.state.description?.columns[colName];
-              return <th className='border-none'>{column.title}</th>;
+              return <th key={colName} className='border-none'>{column.title}</th>;
             })}
           </tr>
         </thead>
@@ -1662,7 +1665,7 @@ export default class Table<P, S> extends TranslatedComponent<TableProps, TableSt
             return <tr key={rowIndex}>
               {Object.keys(columns).map((colName, columnIndex) => {
                 const val = row['_LOOKUP[' + colName + ']'] ?? row[colName];
-                return <td className='border-none'>{
+                return <td key={colName} className='border-none'>{
                   (typeof val === 'object' && val !== null) ? val['_LOOKUP'] : val
                 }</td>;
               })}
