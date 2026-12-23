@@ -482,7 +482,8 @@ export class HubletoReactUi {
         dynamicContent.push(
           React.createElement(
             this.dynamicContentInjectors[contentGroup][i],
-            injectorProps
+            // the elements are rendered as a list, so each needs a key
+            { ...injectorProps, key: contentGroup + '-' + i }
           )
         );
       }

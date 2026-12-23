@@ -429,7 +429,7 @@ export default class FormExtended<P, S> extends Form<FormExtendedProps,FormExten
 
         now = moment(key);
 
-        return <>
+        return <React.Fragment key={key}>
           {days <= 0 ? null : <div className='badge text-xs'>{days} {this.translate('day(s)', 'Hubleto\\Erp\\Loader', 'Components\\FormExtended')}</div>}
           <div
             className='
@@ -443,7 +443,7 @@ export default class FormExtended<P, S> extends Form<FormExtendedProps,FormExten
             <div className='p-2 text-center text-xs'>{entry.value}</div>
             {/* {entry.userName ? <div className='badge text-xs'>@{entry.userName}</div> : null} */}
           </div>
-        </>;
+        </React.Fragment>;
       });
     }
 
