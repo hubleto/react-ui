@@ -751,7 +751,8 @@ export default class Form<P, S> extends TranslatedComponent<FormProps, FormState
       let elId = tmp[1] ?? '';
       let elData = template[elDefinition] ?? null;
 
-      content.push(this.renderTemplateElement(elRenderer, { elId, ...elData }));
+      // every element of the list needs a unique key, otherwise React warns about it
+      content.push(<React.Fragment key={elDefinition}>{this.renderTemplateElement(elRenderer, { elId, ...elData })}</React.Fragment>);
     });
 
     return content;
